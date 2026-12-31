@@ -16,7 +16,9 @@
       --muted: #9ec0b3;
       --radius: 16px;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -26,98 +28,263 @@
       min-height: 100vh;
       touch-action: manipulation;
     }
-    .hidden { display: none !important; }
-    #appScreen { max-width: 680px; margin: 0 auto; padding-bottom: 90px; position: relative; z-index: 1; }
+
+    #appScreen { max-width: 680px; margin: 0 auto; padding-bottom: 96px; }
+
     .topbar {
-      position: sticky; top: 0; z-index: 20;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       background: rgba(7, 41, 30, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
       padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
+
     .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
     .profile-avatar-wrap {
-      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
-      border: 3px solid var(--gold); background: var(--bg-deep); flex-shrink: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      background: var(--bg-deep);
+      flex-shrink: 0;
     }
-    .profile-avatar-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); display: block; }
-    .topbar-title { font-size: 20px; font-weight: 900; }
+
+    .profile-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.2);
+      display: block;
+    }
+
+    .topbar-title { font-size: 20px; font-weight: 900; line-height: 1.1; }
     .topbar-title span { color: var(--gold); }
-    .topbar-sub { font-size: 12px; color: var(--muted); }
+    .topbar-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
     .status-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      color: #86efac;
+      cursor: pointer;
     }
-    .status-pill.warn { background: rgba(245, 197, 66, 0.16); border-color: rgba(245, 197, 66, 0.45); color: var(--gold); }
+
+    .status-pill.warn {
+      background: rgba(245, 197, 66, 0.16);
+      border-color: rgba(245, 197, 66, 0.45);
+      color: var(--gold);
+    }
+
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
     .icon-btn {
-      width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.08); color: var(--text); font-size: 20px; cursor: pointer;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
+
     .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 14px 4px; }
+
     .tab-btn {
-      padding: 12px 8px; border-radius: 12px; border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.05); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .tab-btn.active { background: rgba(245, 197, 66, 0.18); border-color: var(--gold); color: var(--gold); }
+
+    .tab-btn.active {
+      background: rgba(245, 197, 66, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
     .container { padding: 12px 14px 24px; }
+    .tab-panel[hidden] { display: none; }
+
     .card {
-      background: linear-gradient(180deg, rgba(16, 69, 51, 0.78), rgba(12, 56, 41, 0.96));
-      border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(16, 69, 51, 0.8), rgba(12, 56, 41, 0.96));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
     }
-    .card-title { font-size: 13px; font-weight: 800; color: var(--gold); text-transform: uppercase; margin: 0 0 10px; }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+
     .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
     .chip {
-      padding: 9px 13px; border-radius: 999px; border: 1px solid var(--border-soft);
-      background: rgba(4, 27, 19, 0.75); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(4, 27, 19, 0.78);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
+
     .chip.active { background: var(--gold); border-color: var(--gold); color: #062118; }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
     .input, select {
-      width: 100%; background: rgba(4, 27, 19, 0.9); border: 1px solid var(--border-soft);
-      color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 15px; outline: none;
+      width: 100%;
+      background: rgba(4, 27, 19, 0.92);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
     }
+
+    .input:focus, select:focus { border-color: var(--gold); }
+
     .odds-presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+
     .odds-pill {
-      padding: 9px 4px; border-radius: 10px; border: 1px solid var(--border-soft);
-      background: rgba(4, 27, 19, 0.78); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer;
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(4, 27, 19, 0.8);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .odds-pill.active { background: rgba(245, 197, 66, 0.22); border-color: var(--gold); color: var(--gold); }
+
+    .odds-pill.active {
+      background: rgba(245, 197, 66, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
     .btn {
-      width: 100%; border: none; border-radius: 14px; padding: 14px 16px; font-size: 15px;
-      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
+
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #062118; }
-    .btn-outline { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border-soft); }
+
     .alert-error {
-      margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 13px;
-      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
     }
-    .error-detail { margin-top: 6px; font-family: monospace; font-size: 11px; word-break: break-word; }
-    .leg-item { background: rgba(4, 27, 19, 0.75); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+
+    .error-detail { margin-top: 6px; font-family: ui-monospace, monospace; font-size: 11px; word-break: break-word; }
+
+    .leg-item {
+      background: rgba(4, 27, 19, 0.78);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
     .leg-top { display: flex; justify-content: space-between; gap: 8px; }
     .leg-odd { background: var(--gold); color: #062118; padding: 4px 8px; border-radius: 8px; font-weight: 900; font-size: 13px; }
     .leg-pick { color: #86efac; font-weight: 800; margin-top: 6px; }
     .leg-reason { color: #d6e7e0; font-size: 12.5px; margin-top: 4px; }
+
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.75);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
+
+    .modal-backdrop[hidden] { display: none; }
+
     .modal {
-      width: 100%; max-width: 420px; background: #0a3124; border: 1px solid var(--gold);
-      border-radius: 20px; padding: 18px;
+      width: 100%;
+      max-width: 420px;
+      background: #0a3124;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
+
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .modal-head h3 { margin: 0; color: var(--gold); }
+    .modal-head h3 { margin: 0; color: var(--gold); font-size: 18px; }
+
     .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;
-      background: var(--gold); color: #062118; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13px;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      background: var(--gold);
+      color: #062118;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
     }
+
+    .toast[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -133,21 +300,21 @@
         </div>
       </div>
       <div class="topbar-right">
-        <button type="button" id="aiStatusPill" class="status-pill warn">
+        <button type="button" id="aiStatusPill" class="status-pill warn" data-open-settings>
           <span class="dot"></span>
           <span id="aiStatusText">NYCKEL SAKNAS</span>
         </button>
-        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Inställningar">⚙️</button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Inställningar" data-open-settings>⚙️</button>
       </div>
     </header>
 
-    <nav class="tabs">
+    <nav class="tabs" role="tablist">
       <button type="button" class="tab-btn active" data-tab="create">Skapa Lapp</button>
       <button type="button" class="tab-btn" data-tab="log">Testlogg</button>
       <button type="button" class="tab-btn" data-tab="share">iPhone & Dela</button>
     </nav>
 
-    <main id="tab-create" class="container">
+    <main id="tab-create" class="container tab-panel">
       <div class="card">
         <div class="card-title">1. Välj sport & tidsperiod</div>
         <div class="chip-group" id="sportChips">
@@ -202,17 +369,17 @@
         </div>
 
         <button type="button" id="generateBtn" class="btn btn-gold">⚡ Hitta säkraste lappen</button>
-        <div id="errorBox" class="alert-error hidden"></div>
+        <div id="errorBox" class="alert-error" hidden></div>
       </div>
 
-      <div id="resultCard" class="card hidden"></div>
+      <div id="resultCard" class="card" hidden></div>
     </main>
 
-    <section id="tab-log" class="container hidden">
+    <section id="tab-log" class="container tab-panel" hidden>
       <div id="logList"></div>
     </section>
 
-    <section id="tab-share" class="container hidden">
+    <section id="tab-share" class="container tab-panel" hidden>
       <div class="card">
         <div class="card-title">Din app-länk</div>
         <div style="color:var(--gold); font-size:13px; margin-bottom:10px; word-break:break-all;">https://mehrzadiphone-dev.github.io/Met365/</div>
@@ -221,15 +388,15 @@
     </section>
   </section>
 
-  <div id="settingsModal" class="modal-backdrop hidden">
-    <div class="modal">
+  <div id="settingsModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="modal-head">
-        <h3>⚙️ AI-inställningar</h3>
-        <button type="button" class="icon-btn" id="closeSettingsBtn">✕</button>
+        <h3 id="settingsTitle">⚙️ AI-inställningar</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Stäng">✕</button>
       </div>
       <div class="field">
         <label for="apiKeyInput">Gemini API-nyckel</label>
-        <input id="apiKeyInput" class="input" type="password" placeholder="Klistra in din Gemini API-nyckel..." />
+        <input id="apiKeyInput" class="input" type="password" autocomplete="off" placeholder="Klistra in din Gemini API-nyckel..." />
       </div>
       <div class="field">
         <label for="modelSelect">AI-modell</label>
@@ -243,148 +410,130 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast" hidden></div>
 
   <script>
-    (function () {
-      const mem = { apiKey: '', model: 'auto', logs: [] };
-      let selectedSport = 'Fotboll';
-      let selectedTime = 'Idag + 2 dagar';
-      let currentSlip = null;
+    (() => {
+      const state = {
+        sport: 'Fotboll',
+        time: 'Idag + 2 dagar',
+        apiKey: '',
+        model: 'auto',
+        logs: [],
+        currentSlip: null
+      };
 
-      function readStore(k, fallback) {
-        try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch (_) { return fallback; }
+      const el = {
+        modal: document.getElementById('settingsModal'),
+        apiKey: document.getElementById('apiKeyInput'),
+        model: document.getElementById('modelSelect'),
+        pill: document.getElementById('aiStatusPill'),
+        pillText: document.getElementById('aiStatusText'),
+        errorBox: document.getElementById('errorBox'),
+        resultCard: document.getElementById('resultCard'),
+        logList: document.getElementById('logList'),
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimer = null;
+
+      function toast(message) {
+        el.toast.textContent = message;
+        el.toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2400);
       }
-      function writeStore(k, v) {
-        try { localStorage.setItem(k, v); } catch (_) {}
+
+      function readStorage(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          if (val !== null) return val;
+        } catch (_) {}
+        try {
+          const parsed = JSON.parse(window.name || '{}');
+          if (parsed && Object.prototype.hasOwnProperty.call(parsed, key)) return parsed[key];
+        } catch (_) {}
+        return fallback;
       }
-      function toast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(window._tt);
-        window._tt = setTimeout(() => el.classList.add('hidden'), 2400);
+
+      function writeStorage(key, value) {
+        try { localStorage.setItem(key, value); } catch (_) {}
+        try {
+          const parsed = JSON.parse(window.name || '{}') || {};
+          parsed[key] = value;
+          window.name = JSON.stringify(parsed);
+        } catch (_) {}
       }
-      function getSettings() {
-        return {
-          apiKey: (readStore('met365_key', mem.apiKey) || '').trim(),
-          model: readStore('met365_model', mem.model) || 'auto'
-        };
+
+      function loadState() {
+        state.apiKey = String(readStorage('met365_key', '') || '').trim();
+        state.model = String(readStorage('met365_model', 'auto') || 'auto');
+        try {
+          const rawLogs = JSON.parse(readStorage('met365_logs', '[]'));
+          if (Array.isArray(rawLogs)) state.logs = rawLogs;
+        } catch (_) {
+          state.logs = [];
+        }
       }
+
       function refreshPill() {
-        const s = getSettings();
-        const pill = document.getElementById('aiStatusPill');
-        const txt = document.getElementById('aiStatusText');
-        if (s.apiKey) {
-          pill.classList.remove('warn');
-          txt.textContent = s.model === 'gemini-2.5-pro' ? 'PRO AI' : (s.model === 'gemini-3.5-flash-lite' ? '3.5 LITE' : 'ONLINE AI');
+        const hasKey = Boolean(state.apiKey);
+        el.pill.classList.toggle('warn', !hasKey);
+        if (!hasKey) {
+          el.pillText.textContent = 'NYCKEL SAKNAS';
+        } else if (state.model === 'gemini-2.5-pro') {
+          el.pillText.textContent = 'PRO AI';
+        } else if (state.model === 'gemini-3.5-flash-lite') {
+          el.pillText.textContent = '3.5 LITE';
         } else {
-          pill.classList.add('warn');
-          txt.textContent = 'NYCKEL SAKNAS';
+          el.pillText.textContent = 'ONLINE AI';
         }
       }
+
       function openSettings() {
-        const s = getSettings();
-        document.getElementById('apiKeyInput').value = s.apiKey;
-        document.getElementById('modelSelect').value = s.model;
-        document.getElementById('settingsModal').classList.remove('hidden');
+        el.apiKey.value = state.apiKey;
+        el.model.value = state.model;
+        el.modal.hidden = false;
+        el.modal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => el.apiKey.focus(), 50);
       }
+
       function closeSettings() {
-        document.getElementById('settingsModal').classList.add('hidden');
+        el.modal.hidden = true;
+        el.modal.setAttribute('aria-hidden', 'true');
       }
 
-      document.getElementById('openSettingsBtn').onclick = openSettings;
-      document.getElementById('aiStatusPill').onclick = openSettings;
-      document.getElementById('closeSettingsBtn').onclick = closeSettings;
-
-      document.getElementById('saveSettingsBtn').onclick = function () {
-        const key = document.getElementById('apiKeyInput').value.trim();
-        const model = document.getElementById('modelSelect').value;
-        mem.apiKey = key; mem.model = model;
-        writeStore('met365_key', key);
-        writeStore('met365_model', model);
-        refreshPill();
-        closeSettings();
-        toast('Inställningar sparade!');
-      };
-
-      document.querySelectorAll('.tab-btn').forEach(function (btn) {
-        btn.onclick = function () {
-          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const tab = btn.dataset.tab;
-          ['create', 'log', 'share'].forEach(t => {
-            document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-          });
-          if (tab === 'log') renderLogs();
-        };
-      });
-
-      document.querySelectorAll('#sportChips .chip').forEach(function (c) {
-        c.onclick = function () {
-          document.querySelectorAll('#sportChips .chip').forEach(x => x.classList.remove('active'));
-          c.classList.add('active');
-          selectedSport = c.dataset.val;
-        };
-      });
-
-      document.querySelectorAll('#timeChips .chip').forEach(function (c) {
-        c.onclick = function () {
-          document.querySelectorAll('#timeChips .chip').forEach(x => x.classList.remove('active'));
-          c.classList.add('active');
-          selectedTime = c.dataset.val;
-        };
-      });
-
-      document.querySelectorAll('#oddsPresets .odds-pill').forEach(function (b) {
-        b.onclick = function () {
-          document.querySelectorAll('#oddsPresets .odds-pill').forEach(x => x.classList.remove('active'));
-          b.classList.add('active');
-          document.getElementById('targetOdds').value = b.dataset.odds;
-        };
-      });
-
-      document.getElementById('copyUrlBtn').onclick = function () {
-        const url = 'https://mehrzadiphone-dev.github.io/Met365/';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(() => toast('Länk kopierad!')).catch(() => toast(url));
-        } else {
-          toast(url);
-        }
-      };
-
-      function esc(s) {
-        return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      function getLogs() {
-        try { return JSON.parse(readStore('met365_logs', '[]')) || mem.logs; } catch (_) { return mem.logs; }
-      }
-      function saveLogs(arr) {
-        mem.logs = arr;
-        writeStore('met365_logs', JSON.stringify(arr));
-      }
       function renderLogs() {
-        const logs = getLogs();
-        const box = document.getElementById('logList');
-        if (!logs.length) {
-          box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Inga sparade kuponger ännu.</div>';
+        if (!state.logs.length) {
+          el.logList.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Inga sparade kuponger ännu.</div>';
           return;
         }
-        box.innerHTML = logs.map(s => `
+        el.logList.innerHTML = state.logs.map((slip) => `
           <div class="card">
             <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-              <strong>${esc(s.title || 'Kupong')}</strong>
-              <span style="color:var(--gold);font-weight:900;">${esc(s.totalOdds)}x</span>
+              <strong>${escapeHtml(slip.title || 'Kupong')}</strong>
+              <span style="color:var(--gold);font-weight:900;">${escapeHtml(slip.totalOdds)}x</span>
             </div>
-            ${(s.legs || []).map(l => `<div style="font-size:12.5px;padding:4px 0;">${esc(l.match)} — <span style="color:#86efac;">${esc(l.pick)}</span> (${esc(l.odds)})</div>`).join('')}
+            ${(slip.legs || []).map((leg) => `
+              <div style="font-size:12.5px;padding:4px 0;">
+                ${escapeHtml(leg.match)} — <span style="color:#86efac;">${escapeHtml(leg.pick)}</span> (${escapeHtml(leg.odds)})
+              </div>
+            `).join('')}
           </div>
         `).join('');
       }
 
-      async function callGemini(apiKey, model, prompt) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(url, {
+      async function callGemini(modelName, prompt) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -392,26 +541,48 @@
             generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
           })
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error((data && data.error && data.error.message) || ('HTTP ' + res.status));
-        const text = (((data || {}).candidates || [])[0] || {}).content?.parts?.map(p => p.text || '').join('') || '';
-        if (!text) throw new Error('Tomt svar från Gemini');
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error((data && data.error && data.error.message) || `HTTP ${response.status}`);
+        }
+        const text = ((((data || {}).candidates || [])[0] || {}).content?.parts || [])
+          .map((part) => part.text || '')
+          .join('')
+          .trim();
+        if (!text) throw new Error('Tomt svar från Gemini.');
         return text;
       }
 
-      document.getElementById('generateBtn').onclick = async function () {
-        const s = getSettings();
-        const errBox = document.getElementById('errorBox');
-        const resCard = document.getElementById('resultCard');
-        errBox.classList.add('hidden');
-        if (!s.apiKey) {
-          errBox.innerHTML = '<strong>Ingen API-nyckel.</strong> Tryck på ⚙️ uppe till höger.';
-          errBox.classList.remove('hidden');
-          openSettings();
-          return;
-        }
-        const btn = this;
-        btn.disabled = true;
-        btn.textContent = '⏳ Analyserar matcher...';
-        const prompt = `Skapa en spelkupong på svenska för sport: ${selectedSport}, period: ${selectedTime}, målodds: ${document.getElementById('targetOdds').value || '5'}x, risk: ${document.getElementById('riskLevel').value}, marknad: ${document.getElementById('marketFocus').value}, notering: ${document.getElementById('extraNotes').value || 'ingen'}. Svara ENDAST med JSON: {"title":"...","totalOdds":5.0,"legs":[{"match":"...","league":"...","kickoff":"...","pick":"...","odds":1.8,"reason":"..."}]}`;
-        const queue = s.
+      function bindEvents() {
+        document.addEventListener('click', (event) => {
+          if (event.target.closest('[data-open-settings]')) {
+            event.preventDefault();
+            openSettings();
+            return;
+          }
+          if (event.target === el.modal || event.target.closest('#closeSettingsBtn')) {
+            event.preventDefault();
+            closeSettings();
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !el.modal.hidden) closeSettings();
+        });
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+          state.apiKey = el.apiKey.value.trim();
+          state.model = el.model.value;
+          writeStorage('met365_key', state.apiKey);
+          writeStorage('met365_model', state.model);
+          refreshPill();
+          closeSettings();
+          toast('Inställningar sparade!');
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.tab-panel').forEach((panel) => {
+      
