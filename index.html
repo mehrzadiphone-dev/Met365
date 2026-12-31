@@ -37,98 +37,6 @@
     }
 
     .hidden { display: none !important; }
-
-    #loginScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 18px;
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: linear-gradient(180deg, rgba(16, 69, 51, 0.94), rgba(7, 41, 30, 0.99));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 22px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      text-align: center;
-    }
-
-    .avatar-wrap { width: 126px; height: 126px; margin: 0 auto 16px; }
-
-    .avatar-img {
-      width: 126px;
-      height: 126px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      background: var(--bg);
-      box-shadow: 0 0 28px rgba(245, 197, 66, 0.25);
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .brand-title { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin: 0 0 4px; }
-    .brand-title span { color: var(--gold); }
-    .login-sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
-
-    .field { text-align: left; margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .input, select {
-      width: 100%;
-      background: rgba(4, 27, 19, 0.88);
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 15px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    .input:focus, select:focus { border-color: var(--gold); }
-
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #062118; }
-    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border-soft); }
-
-    .login-error {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(239, 68, 68, 0.2);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-      font-size: 13px;
-    }
-
     #appScreen { max-width: 680px; margin: 0 auto; padding-bottom: 92px; }
 
     .topbar {
@@ -145,11 +53,32 @@
       gap: 10px;
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
-    .topbar-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold); }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+
+    .profile-avatar-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      background: var(--bg-deep);
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(245, 197, 66, 0.28);
+    }
+
+    .profile-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.22);
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
     .topbar-title { font-size: 20px; font-weight: 900; line-height: 1.1; }
     .topbar-title span { color: var(--gold); }
-    .topbar-sub { font-size: 11px; color: var(--muted); }
+    .topbar-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .topbar-right { display: flex; align-items: center; gap: 8px; }
 
     .status-pill {
@@ -221,6 +150,21 @@
     .chip.active { background: var(--gold); border-color: var(--gold); color: #062118; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { text-align: left; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+    .input, select {
+      width: 100%;
+      background: rgba(4, 27, 19, 0.88);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+    .input:focus, select:focus { border-color: var(--gold); }
+
     .odds-presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .odds-pill {
       padding: 9px 4px;
@@ -234,6 +178,23 @@
       text-align: center;
     }
     .odds-pill.active { background: rgba(245, 197, 66, 0.2); border-color: var(--gold); color: var(--gold); }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #062118; }
+    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border-soft); }
 
     .alert-box { padding: 14px; border-radius: 14px; margin-top: 14px; font-size: 13px; line-height: 1.5; }
     .alert-error { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
@@ -269,13 +230,7 @@
       border: 1px solid rgba(245, 197, 66, 0.35);
     }
 
-    .leg-item {
-      background: rgba(4, 27, 19, 0.72);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 10px;
-    }
+    .leg-item { background: rgba(4, 27, 19, 0.72); border: 1px solid var(--border-soft); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
     .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
     .leg-match { font-size: 15px; font-weight: 800; }
     .leg-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -377,36 +332,15 @@
 </head>
 <body>
 
-  <section id="loginScreen">
-    <div class="login-card">
-      <div class="avatar-wrap">
-        <img id="loginAvatar" class="avatar-img" src="1798685331177.jpg" alt="Mehrzad" onerror="handleAvatarError(this)" />
-      </div>
-      <h1 class="brand-title">Met<span>365</span> AI</h1>
-      <p class="login-sub">Privat sportanalys & smart kupongbyggare</p>
-
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="loginUser">Användarnamn</label>
-          <input id="loginUser" class="input" type="text" placeholder="Skriv användarnamn..." autocomplete="username" />
-        </div>
-        <div class="field">
-          <label for="loginPass">Lösenord</label>
-          <input id="loginPass" class="input" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" />
-        </div>
-        <button type="submit" id="loginSubmitBtn" class="btn btn-gold">Logga in</button>
-        <div id="loginError" class="login-error hidden">Fel användarnamn eller lösenord. Försök igen.</div>
-      </form>
-    </div>
-  </section>
-
-  <section id="appScreen" class="hidden">
+  <section id="appScreen">
     <header class="topbar">
       <div class="topbar-left">
-        <img class="topbar-logo" src="1798681502046.jpg" alt="Met365" onerror="this.style.display='none'" />
+        <div class="profile-avatar-wrap">
+          <img class="profile-avatar-img" src="1798685331177.jpg" alt="Mehrzad" onerror="this.src='1798681502046.jpg'" />
+        </div>
         <div>
           <div class="topbar-title">Met<span>365</span></div>
-          <div class="topbar-sub">Inloggad som Mehrzad</div>
+          <div class="topbar-sub">Mehrzad • Direktläge</div>
         </div>
       </div>
       <div class="topbar-right">
@@ -415,7 +349,6 @@
           <span id="aiStatusText">NYCKEL SAKNAS</span>
         </div>
         <button type="button" class="icon-btn" id="openSettingsBtn" title="Inställningar">⚙️</button>
-        <button type="button" class="icon-btn" id="logoutBtn" title="Logga ut">🚪</button>
       </div>
     </header>
 
@@ -541,4 +474,65 @@
         <input id="searchToggle" type="checkbox" style="width:20px; height:20px; accent-color: var(--gold);" />
       </div>
 
-      <button type="
+      <button type="button" class="btn btn-gold" id="saveSettingsBtn">💾 Spara inställningar</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        apiKey: 'met365_gemini_api_key',
+        model: 'met365_gemini_model',
+        search: 'met365_use_search',
+        logs: 'met365_testlogg'
+      };
+
+      let selectedSport = 'Fotboll';
+      let selectedTime = 'Idag + 2 dagar';
+      let currentSlip = null;
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+
+      function getSettings() {
+        return {
+          apiKey: (localStorage.getItem(STORAGE_KEYS.apiKey) || '').trim(),
+          model: localStorage.getItem(STORAGE_KEYS.model) || 'auto',
+          useSearch: localStorage.getItem(STORAGE_KEYS.search) !== 'false'
+        };
+      }
+
+      function updateStatusPill() {
+        const { apiKey, model } = getSettings();
+        const pill = document.getElementById('aiStatusPill');
+        const txt = document.getElementById('aiStatusText');
+        if (apiKey) {
+          pill.classList.remove('warn');
+          txt.textContent = model === 'gemini-2.5-pro' ? 'PRO AI' : (model === 'gemini-2.5-flash' ? 'FLASH AI' : 'ONLINE AI');
+        } else {
+          pill.classList.add('warn');
+          txt.textContent = 'NYCKEL SAKNAS';
+        }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.dataset.tab;
+          ['create', 'log', 'share'].forEach((t) => {
+            document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+          });
+          if (tab === 'log') renderLogs();
+        });
+      });
+
+      document.querySelectorAll('#sportChips .chip').forEach((chip) => {
+        chip.addEventListener('click', () 
