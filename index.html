@@ -4,28 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#07291e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Met365 AI</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/jpeg" href="1798681502046.jpg" />
-  <link rel="apple-touch-icon" href="1798681502046.jpg" />
   <style>
     :root {
       --bg: #07291e;
       --bg-deep: #041b13;
-      --card: #0c3829;
-      --border: rgba(245, 197, 66, 0.25);
-      --border-soft: rgba(255, 255, 255, 0.12);
+      --border-soft: rgba(255, 255, 255, 0.14);
       --gold: #f5c542;
       --gold-dark: #d4a11e;
       --text: #f3f7f5;
       --muted: #9ec0b3;
       --radius: 16px;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -33,305 +24,103 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
+      touch-action: manipulation;
     }
-
     .hidden { display: none !important; }
-    #appScreen { max-width: 680px; margin: 0 auto; padding-bottom: 92px; }
-
+    #appScreen { max-width: 680px; margin: 0 auto; padding-bottom: 90px; position: relative; z-index: 1; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(7, 41, 30, 0.94);
-      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 41, 30, 0.96);
       border-bottom: 1px solid var(--border-soft);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .profile-avatar-wrap {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid var(--gold);
-      background: var(--bg-deep);
-      flex-shrink: 0;
-      box-shadow: 0 0 22px rgba(245, 197, 66, 0.28);
+      width: 64px; height: 64px; border-radius: 50%; overflow: hidden;
+      border: 3px solid var(--gold); background: var(--bg-deep); flex-shrink: 0;
     }
-
-    .profile-avatar-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scale(1.22);
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .topbar-title { font-size: 20px; font-weight: 900; line-height: 1.1; }
+    .profile-avatar-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); display: block; }
+    .topbar-title { font-size: 20px; font-weight: 900; }
     .topbar-title span { color: var(--gold); }
-    .topbar-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
-
+    .topbar-sub { font-size: 12px; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; cursor: pointer;
     }
-
-    .status-pill.warn { background: rgba(245, 197, 66, 0.14); border-color: rgba(245, 197, 66, 0.4); color: var(--gold); }
+    .status-pill.warn { background: rgba(245, 197, 66, 0.16); border-color: rgba(245, 197, 66, 0.45); color: var(--gold); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.08); color: var(--text); font-size: 20px; cursor: pointer;
     }
-
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 14px 4px; }
     .tab-btn {
-      padding: 11px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 12px 8px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.05); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .tab-btn.active { background: rgba(245, 197, 66, 0.16); border-color: var(--gold); color: var(--gold); }
-
-    .container { padding: 12px 16px 24px; }
-
+    .tab-btn.active { background: rgba(245, 197, 66, 0.18); border-color: var(--gold); color: var(--gold); }
+    .container { padding: 12px 14px 24px; }
     .card {
-      background: linear-gradient(180deg, rgba(16, 69, 51, 0.75), rgba(12, 56, 41, 0.94));
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(16, 69, 51, 0.78), rgba(12, 56, 41, 0.96));
+      border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
     }
-
-    .card-title { font-size: 14px; font-weight: 800; color: var(--gold); text-transform: uppercase; margin: 0 0 12px; }
+    .card-title { font-size: 13px; font-weight: 800; color: var(--gold); text-transform: uppercase; margin: 0 0 10px; }
     .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
-      padding: 9px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: rgba(4, 27, 19, 0.72);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 9px 13px; border-radius: 999px; border: 1px solid var(--border-soft);
+      background: rgba(4, 27, 19, 0.75); color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .chip.active { background: var(--gold); border-color: var(--gold); color: #062118; }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field { text-align: left; margin-bottom: 14px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
     .input, select {
-      width: 100%;
-      background: rgba(4, 27, 19, 0.88);
-      border: 1px solid var(--border-soft);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 13px 14px;
-      font-size: 15px;
-      outline: none;
-      font-family: inherit;
+      width: 100%; background: rgba(4, 27, 19, 0.9); border: 1px solid var(--border-soft);
+      color: var(--text); border-radius: 12px; padding: 12px 14px; font-size: 15px; outline: none;
     }
-    .input:focus, select:focus { border-color: var(--gold); }
-
     .odds-presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .odds-pill {
-      padding: 9px 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: rgba(4, 27, 19, 0.75);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
+      padding: 9px 4px; border-radius: 10px; border: 1px solid var(--border-soft);
+      background: rgba(4, 27, 19, 0.78); color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer;
     }
-    .odds-pill.active { background: rgba(245, 197, 66, 0.2); border-color: var(--gold); color: var(--gold); }
-
+    .odds-pill.active { background: rgba(245, 197, 66, 0.22); border-color: var(--gold); color: var(--gold); }
     .btn {
-      width: 100%;
-      border: none;
-      border-radius: 14px;
-      padding: 14px 18px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      width: 100%; border: none; border-radius: 14px; padding: 14px 16px; font-size: 15px;
+      font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #062118; }
-    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border-soft); }
-
-    .alert-box { padding: 14px; border-radius: 14px; margin-top: 14px; font-size: 13px; line-height: 1.5; }
-    .alert-error { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
-    .error-detail {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.3);
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      color: #fca5a5;
-      word-break: break-word;
+    .btn-outline { background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--border-soft); }
+    .alert-error {
+      margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 13px;
+      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca;
     }
-
-    .slip-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-    .slip-odds { font-size: 26px; font-weight: 900; color: var(--gold); }
-    .badge {
-      display: inline-block;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      background: rgba(245, 197, 66, 0.16);
-      color: var(--gold);
-      border: 1px solid rgba(245, 197, 66, 0.35);
-    }
-
-    .leg-item { background: rgba(4, 27, 19, 0.72); border: 1px solid var(--border-soft); border-radius: 14px; padding: 13px; margin-bottom: 10px; }
-    .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
-    .leg-match { font-size: 15px; font-weight: 800; }
-    .leg-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .leg-odd { background: var(--gold); color: #062118; padding: 4px 9px; border-radius: 8px; font-size: 13px; font-weight: 900; }
-    .leg-pick { font-size: 14px; font-weight: 800; color: #86efac; margin: 6px 0 4px; }
-    .leg-reason { font-size: 12.5px; color: #d6e7e0; line-height: 1.45; }
-    .model-tag { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: right; }
-
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-box { background: rgba(4, 27, 19, 0.75); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 8px; text-align: center; }
-    .stat-val { font-size: 20px; font-weight: 900; color: var(--gold); }
-    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .log-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 10px; }
-    .mini-btn {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mini-btn.win { border-color: rgba(34, 197, 94, 0.5); color: #86efac; background: rgba(34, 197, 94, 0.14); }
-    .mini-btn.loss { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
-
+    .error-detail { margin-top: 6px; font-family: monospace; font-size: 11px; word-break: break-word; }
+    .leg-item { background: rgba(4, 27, 19, 0.75); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .leg-top { display: flex; justify-content: space-between; gap: 8px; }
+    .leg-odd { background: var(--gold); color: #062118; padding: 4px 8px; border-radius: 8px; font-weight: 900; font-size: 13px; }
+    .leg-pick { color: #86efac; font-weight: 800; margin-top: 6px; }
+    .leg-reason { color: #d6e7e0; font-size: 12.5px; margin-top: 4px; }
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 999; background: rgba(0, 0, 0, 0.75);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal {
-      width: 100%;
-      max-width: 430px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: #0a3124;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
+      width: 100%; max-width: 420px; background: #0a3124; border: 1px solid var(--gold);
+      border-radius: 20px; padding: 18px;
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-head h3 { margin: 0; font-size: 18px; color: var(--gold); }
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(4, 27, 19, 0.65);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 16px;
-    }
-    .toggle-row small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
-
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(6, 33, 24, 0.3);
-      border-top-color: #062118;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; color: var(--gold); }
     .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      background: var(--gold);
-      color: #062118;
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .share-url {
-      background: rgba(4, 27, 19, 0.85);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px;
-      font-family: ui-monospace, monospace;
-      font-size: 12px;
-      color: var(--gold);
-      word-break: break-all;
-      margin-bottom: 12px;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;
+      background: var(--gold); color: #062118; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13px;
     }
   </style>
 </head>
 <body>
-
   <section id="appScreen">
     <header class="topbar">
       <div class="topbar-left">
@@ -344,11 +133,11 @@
         </div>
       </div>
       <div class="topbar-right">
-        <div id="aiStatusPill" class="status-pill warn">
+        <button type="button" id="aiStatusPill" class="status-pill warn">
           <span class="dot"></span>
           <span id="aiStatusText">NYCKEL SAKNAS</span>
-        </div>
-        <button type="button" class="icon-btn" id="openSettingsBtn" title="Inställningar">⚙️</button>
+        </button>
+        <button type="button" class="icon-btn" id="openSettingsBtn" aria-label="Inställningar">⚙️</button>
       </div>
     </header>
 
@@ -367,7 +156,6 @@
           <button type="button" class="chip" data-val="Ishockey (SHL & NHL)">🏒 Ishockey</button>
           <button type="button" class="chip" data-val="Fotboll, Basket och Ishockey">🔥 Mixat</button>
         </div>
-
         <div class="chip-group" id="timeChips">
           <button type="button" class="chip" data-val="Idag">Idag</button>
           <button type="button" class="chip active" data-val="Idag + 2 dagar">Idag + 2 dagar</button>
@@ -384,17 +172,17 @@
           <button type="button" class="odds-pill" data-odds="25">25x</button>
         </div>
 
-        <div class="grid-2" style="margin-bottom: 12px;">
-          <div class="field" style="margin-bottom: 0;">
+        <div class="grid-2">
+          <div class="field">
             <label for="targetOdds">Målodds</label>
             <input id="targetOdds" class="input" type="number" step="0.5" min="1.3" max="100" value="5" />
           </div>
-          <div class="field" style="margin-bottom: 0;">
+          <div class="field">
             <label for="riskLevel">Risknivå</label>
             <select id="riskLevel">
-              <option value="Säker (hög sannolikhet)">Säker</option>
-              <option value="Balanserad (bästa spelvärde)" selected>Balanserad</option>
-              <option value="Hög utdelning (högre risk)">Hög utdelning</option>
+              <option value="Säker">Säker</option>
+              <option value="Balanserad" selected>Balanserad</option>
+              <option value="Hög utdelning">Hög utdelning</option>
             </select>
           </div>
         </div>
@@ -402,45 +190,33 @@
         <div class="field">
           <label for="marketFocus">Spelmarknad</label>
           <select id="marketFocus">
-            <option value="1X2, Dubbelchans, Över/Under mål och Båda lagen gör mål">Blandat (1X2, Mål, Dubbelchans)</option>
-            <option value="Endast 1X2 och Dubbelchans">Endast 1X2 / Vinnare</option>
-            <option value="Över/Under mål och Båda lagen gör mål">Målmarknader (Ö/U & BLGM)</option>
-            <option value="Skott på mål, hörnor och kort">Skott på mål, Hörnor & Kort</option>
+            <option value="Blandat (1X2, Mål, Dubbelchans)">Blandat (1X2, Mål, Dubbelchans)</option>
+            <option value="Endast 1X2 / Vinnare">Endast 1X2 / Vinnare</option>
+            <option value="Målmarknader (Ö/U & BLGM)">Målmarknader (Ö/U & BLGM)</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="extraNotes">Extra önskemål (valfritt)</label>
-          <input id="extraNotes" class="input" type="text" placeholder="T.ex. bara Premier League & Serie A, max 4 matcher..." />
+          <label for="extraNotes">Extra önskemål</label>
+          <input id="extraNotes" class="input" type="text" placeholder="T.ex. bara Premier League..." />
         </div>
 
-        <button type="button" id="generateBtn" class="btn btn-gold">
-          <span>⚡ Hitta säkraste lappen</span>
-        </button>
-
-        <div id="errorBox" class="alert-box alert-error hidden"></div>
+        <button type="button" id="generateBtn" class="btn btn-gold">⚡ Hitta säkraste lappen</button>
+        <div id="errorBox" class="alert-error hidden"></div>
       </div>
 
       <div id="resultCard" class="card hidden"></div>
     </main>
 
     <section id="tab-log" class="container hidden">
-      <div class="stats-row" id="logStats"></div>
       <div id="logList"></div>
     </section>
 
     <section id="tab-share" class="container hidden">
       <div class="card">
         <div class="card-title">Din app-länk</div>
-        <div class="share-url" id="shareUrlBox">https://mehrzadiphone-dev.github.io/Met365/</div>
+        <div style="color:var(--gold); font-size:13px; margin-bottom:10px; word-break:break-all;">https://mehrzadiphone-dev.github.io/Met365/</div>
         <button type="button" class="btn btn-gold" id="copyUrlBtn">📋 Kopiera länk</button>
-      </div>
-      <div class="card">
-        <div class="card-title">Installera på mobilen</div>
-        <p style="font-size:13.5px; color:#d6e7e0; line-height:1.6; margin:0;">
-          <strong>Android (Chrome):</strong> Öppna länken i Chrome → tryck på tre prickar (⋮) → välj <em>Installera och skapa genväg</em> → <em>Installera</em>.<br><br>
-          <strong>iPhone (Safari):</strong> Öppna länken i Safari → tryck på Dela-ikonen → välj <em>Lägg till på hemskärmen</em>.
-        </p>
       </div>
     </section>
   </section>
@@ -451,29 +227,18 @@
         <h3>⚙️ AI-inställningar</h3>
         <button type="button" class="icon-btn" id="closeSettingsBtn">✕</button>
       </div>
-
       <div class="field">
-        <label for="apiKeyInput">Gemini API-nyckel (Google AI Studio)</label>
+        <label for="apiKeyInput">Gemini API-nyckel</label>
         <input id="apiKeyInput" class="input" type="password" placeholder="Klistra in din Gemini API-nyckel..." />
       </div>
-
       <div class="field">
         <label for="modelSelect">AI-modell</label>
         <select id="modelSelect">
-          <option value="auto">Auto (Pro först, annars Flash — rekommenderas)</option>
-          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Djupare analys)</option>
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Snabb & stabil gratisplan)</option>
+          <option value="auto">Auto (Pro → Flash)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
         </select>
       </div>
-
-      <div class="toggle-row">
-        <div>
-          <strong style="font-size:13.5px;">Live-sökning (Google Search)</strong>
-          <small>Söker aktuella matcher, skador och form automatiskt.</small>
-        </div>
-        <input id="searchToggle" type="checkbox" style="width:20px; height:20px; accent-color: var(--gold);" />
-      </div>
-
       <button type="button" class="btn btn-gold" id="saveSettingsBtn">💾 Spara inställningar</button>
     </div>
   </div>
@@ -482,57 +247,218 @@
 
   <script>
     (function () {
-      const STORAGE_KEYS = {
-        apiKey: 'met365_gemini_api_key',
-        model: 'met365_gemini_model',
-        search: 'met365_use_search',
-        logs: 'met365_testlogg'
-      };
-
+      const mem = { apiKey: '', model: 'auto', logs: [] };
       let selectedSport = 'Fotboll';
       let selectedTime = 'Idag + 2 dagar';
       let currentSlip = null;
 
-      function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.remove('hidden');
-        clearTimeout(window._toastTimer);
-        window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      function readStore(k, fallback) {
+        try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch (_) { return fallback; }
       }
-
+      function writeStore(k, v) {
+        try { localStorage.setItem(k, v); } catch (_) {}
+      }
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(window._tt);
+        window._tt = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
       function getSettings() {
         return {
-          apiKey: (localStorage.getItem(STORAGE_KEYS.apiKey) || '').trim(),
-          model: localStorage.getItem(STORAGE_KEYS.model) || 'auto',
-          useSearch: localStorage.getItem(STORAGE_KEYS.search) !== 'false'
+          apiKey: (readStore('met365_key', mem.apiKey) || '').trim(),
+          model: readStore('met365_model', mem.model) || 'auto'
         };
       }
-
-      function updateStatusPill() {
-        const { apiKey, model } = getSettings();
+      function refreshPill() {
+        const s = getSettings();
         const pill = document.getElementById('aiStatusPill');
         const txt = document.getElementById('aiStatusText');
-        if (apiKey) {
+        if (s.apiKey) {
           pill.classList.remove('warn');
-          txt.textContent = model === 'gemini-2.5-pro' ? 'PRO AI' : (model === 'gemini-2.5-flash' ? 'FLASH AI' : 'ONLINE AI');
+          txt.textContent = s.model === 'gemini-2.5-pro' ? 'PRO AI' : (s.model === 'gemini-2.5-flash' ? 'FLASH AI' : 'ONLINE AI');
         } else {
           pill.classList.add('warn');
           txt.textContent = 'NYCKEL SAKNAS';
         }
       }
+      function openSettings() {
+        const s = getSettings();
+        document.getElementById('apiKeyInput').value = s.apiKey;
+        document.getElementById('modelSelect').value = s.model;
+        document.getElementById('settingsModal').classList.remove('hidden');
+      }
+      function closeSettings() {
+        document.getElementById('settingsModal').classList.add('hidden');
+      }
 
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.getElementById('openSettingsBtn').onclick = openSettings;
+      document.getElementById('aiStatusPill').onclick = openSettings;
+      document.getElementById('closeSettingsBtn').onclick = closeSettings;
+
+      document.getElementById('saveSettingsBtn').onclick = function () {
+        const key = document.getElementById('apiKeyInput').value.trim();
+        const model = document.getElementById('modelSelect').value;
+        mem.apiKey = key; mem.model = model;
+        writeStore('met365_key', key);
+        writeStore('met365_model', model);
+        refreshPill();
+        closeSettings();
+        toast('Inställningar sparade!');
+      };
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.onclick = function () {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           const tab = btn.dataset.tab;
-          ['create', 'log', 'share'].forEach((t) => {
+          ['create', 'log', 'share'].forEach(t => {
             document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
           });
           if (tab === 'log') renderLogs();
-        });
+        };
       });
 
-      document.querySelectorAll('#sportChips .chip').forEach((chip) => {
-        chip.addEventListener('click', () 
+      document.querySelectorAll('#sportChips .chip').forEach(function (c) {
+        c.onclick = function () {
+          document.querySelectorAll('#sportChips .chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          selectedSport = c.dataset.val;
+        };
+      });
+
+      document.querySelectorAll('#timeChips .chip').forEach(function (c) {
+        c.onclick = function () {
+          document.querySelectorAll('#timeChips .chip').forEach(x => x.classList.remove('active'));
+          c.classList.add('active');
+          selectedTime = c.dataset.val;
+        };
+      });
+
+      document.querySelectorAll('#oddsPresets .odds-pill').forEach(function (b) {
+        b.onclick = function () {
+          document.querySelectorAll('#oddsPresets .odds-pill').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById('targetOdds').value = b.dataset.odds;
+        };
+      });
+
+      document.getElementById('copyUrlBtn').onclick = function () {
+        const url = 'https://mehrzadiphone-dev.github.io/Met365/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => toast('Länk kopierad!')).catch(() => toast(url));
+        } else {
+          toast(url);
+        }
+      };
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+
+      function getLogs() {
+        try { return JSON.parse(readStore('met365_logs', '[]')) || mem.logs; } catch (_) { return mem.logs; }
+      }
+      function saveLogs(arr) {
+        mem.logs = arr;
+        writeStore('met365_logs', JSON.stringify(arr));
+      }
+      function renderLogs() {
+        const logs = getLogs();
+        const box = document.getElementById('logList');
+        if (!logs.length) {
+          box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">Inga sparade kuponger ännu.</div>';
+          return;
+        }
+        box.innerHTML = logs.map(s => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+              <strong>${esc(s.title || 'Kupong')}</strong>
+              <span style="color:var(--gold);font-weight:900;">${esc(s.totalOdds)}x</span>
+            </div>
+            ${(s.legs || []).map(l => `<div style="font-size:12.5px;padding:4px 0;">${esc(l.match)} — <span style="color:#86efac;">${esc(l.pick)}</span> (${esc(l.odds)})</div>`).join('')}
+          </div>
+        `).join('');
+      }
+
+      async function callGemini(apiKey, model, prompt) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.4, responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error((data && data.error && data.error.message) || ('HTTP ' + res.status));
+        const text = (((data || {}).candidates || [])[0] || {}).content?.parts?.map(p => p.text || '').join('') || '';
+        if (!text) throw new Error('Tomt svar från Gemini');
+        return text;
+      }
+
+      document.getElementById('generateBtn').onclick = async function () {
+        const s = getSettings();
+        const errBox = document.getElementById('errorBox');
+        const resCard = document.getElementById('resultCard');
+        errBox.classList.add('hidden');
+        if (!s.apiKey) {
+          errBox.innerHTML = '<strong>Ingen API-nyckel.</strong> Tryck på ⚙️ uppe till höger.';
+          errBox.classList.remove('hidden');
+          openSettings();
+          return;
+        }
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = '⏳ Analyserar matcher...';
+        const prompt = `Skapa en spelkupong på svenska för sport: ${selectedSport}, period: ${selectedTime}, målodds: ${document.getElementById('targetOdds').value || '5'}x, risk: ${document.getElementById('riskLevel').value}, marknad: ${document.getElementById('marketFocus').value}, notering: ${document.getElementById('extraNotes').value || 'ingen'}. Svara ENDAST med JSON: {"title":"...","totalOdds":5.0,"legs":[{"match":"...","league":"...","kickoff":"...","pick":"...","odds":1.8,"reason":"..."}]}`;
+        const queue = s.model === 'auto' ? ['gemini-2.5-pro', 'gemini-2.5-flash'] : [s.model];
+        let lastErr = null, raw = null;
+        for (const m of queue) {
+          try { raw = await callGemini(s.apiKey, m, prompt); break; } catch (e) { lastErr = e; }
+        }
+        btn.disabled = false;
+        btn.textContent = '⚡ Hitta säkraste lappen';
+        if (!raw) {
+          errBox.innerHTML = `<strong>Kunde inte skapa kupong.</strong><div class="error-detail">${esc(lastErr && lastErr.message)}</div>`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        try {
+          const clean = raw.replace(/```json|```/gi, '').trim();
+          const parsed = JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1));
+          currentSlip = Object.assign({ id: Date.now() }, parsed);
+          resCard.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="font-size:16px;">${esc(currentSlip.title || 'AI-Kupong')}</strong>
+              <span style="font-size:22px;font-weight:900;color:var(--gold);">${esc(currentSlip.totalOdds)}x</span>
+            </div>
+            ${(currentSlip.legs || []).map(l => `
+              <div class="leg-item">
+                <div class="leg-top"><div><strong>${esc(l.match)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.league)} • ${esc(l.kickoff)}</div></div><div class="leg-odd">${esc(l.odds)}</div></div>
+                <div class="leg-pick">✓ ${esc(l.pick)}</div>
+                <div class="leg-reason">${esc(l.reason)}</div>
+              </div>
+            `).join('')}
+            <button type="button" class="btn btn-gold" id="saveLogNow">💾 Spara i Testlogg</button>
+          `;
+          resCard.classList.remove('hidden');
+          document.getElementById('saveLogNow').onclick = function () {
+            const logs = getLogs();
+            logs.unshift(currentSlip);
+            saveLogs(logs);
+            toast('Sparad i Testlogg!');
+          };
+        } catch (e) {
+          errBox.innerHTML = `<strong>Kunde inte tolka AI-svaret.</strong><div class="error-detail">${esc(e.message)}</div>`;
+          errBox.classList.remove('hidden');
+        }
+      };
+
+      refreshPill();
+    })();
+  </script>
+</body>
+</html>
