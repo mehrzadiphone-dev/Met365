@@ -1,0 +1,15 @@
+{
+  "name": "Met365 AI",
+  "short_name": "Met365",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07291e",
+  "theme_color": "#07291e",
+  "icons": [
+    {
+      "src": "1798681502046.jpg",
+      "sizes": "512x512 1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}
