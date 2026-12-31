@@ -234,9 +234,9 @@
       <div class="field">
         <label for="modelSelect">AI-modell</label>
         <select id="modelSelect">
-          <option value="auto">Auto (Pro → Flash)</option>
+          <option value="auto">Auto (3.5 Flash-Lite → 2.5 Pro)</option>
+          <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
           <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
         </select>
       </div>
       <button type="button" class="btn btn-gold" id="saveSettingsBtn">💾 Spara inställningar</button>
@@ -277,7 +277,7 @@
         const txt = document.getElementById('aiStatusText');
         if (s.apiKey) {
           pill.classList.remove('warn');
-          txt.textContent = s.model === 'gemini-2.5-pro' ? 'PRO AI' : (s.model === 'gemini-2.5-flash' ? 'FLASH AI' : 'ONLINE AI');
+          txt.textContent = s.model === 'gemini-2.5-pro' ? 'PRO AI' : (s.model === 'gemini-3.5-flash-lite' ? '3.5 LITE' : 'ONLINE AI');
         } else {
           pill.classList.add('warn');
           txt.textContent = 'NYCKEL SAKNAS';
@@ -414,51 +414,4 @@
         btn.disabled = true;
         btn.textContent = '⏳ Analyserar matcher...';
         const prompt = `Skapa en spelkupong på svenska för sport: ${selectedSport}, period: ${selectedTime}, målodds: ${document.getElementById('targetOdds').value || '5'}x, risk: ${document.getElementById('riskLevel').value}, marknad: ${document.getElementById('marketFocus').value}, notering: ${document.getElementById('extraNotes').value || 'ingen'}. Svara ENDAST med JSON: {"title":"...","totalOdds":5.0,"legs":[{"match":"...","league":"...","kickoff":"...","pick":"...","odds":1.8,"reason":"..."}]}`;
-        const queue = s.model === 'auto' ? ['gemini-2.5-pro', 'gemini-2.5-flash'] : [s.model];
-        let lastErr = null, raw = null;
-        for (const m of queue) {
-          try { raw = await callGemini(s.apiKey, m, prompt); break; } catch (e) { lastErr = e; }
-        }
-        btn.disabled = false;
-        btn.textContent = '⚡ Hitta säkraste lappen';
-        if (!raw) {
-          errBox.innerHTML = `<strong>Kunde inte skapa kupong.</strong><div class="error-detail">${esc(lastErr && lastErr.message)}</div>`;
-          errBox.classList.remove('hidden');
-          return;
-        }
-        try {
-          const clean = raw.replace(/```json|```/gi, '').trim();
-          const parsed = JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1));
-          currentSlip = Object.assign({ id: Date.now() }, parsed);
-          resCard.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong style="font-size:16px;">${esc(currentSlip.title || 'AI-Kupong')}</strong>
-              <span style="font-size:22px;font-weight:900;color:var(--gold);">${esc(currentSlip.totalOdds)}x</span>
-            </div>
-            ${(currentSlip.legs || []).map(l => `
-              <div class="leg-item">
-                <div class="leg-top"><div><strong>${esc(l.match)}</strong><div style="font-size:11px;color:var(--muted);">${esc(l.league)} • ${esc(l.kickoff)}</div></div><div class="leg-odd">${esc(l.odds)}</div></div>
-                <div class="leg-pick">✓ ${esc(l.pick)}</div>
-                <div class="leg-reason">${esc(l.reason)}</div>
-              </div>
-            `).join('')}
-            <button type="button" class="btn btn-gold" id="saveLogNow">💾 Spara i Testlogg</button>
-          `;
-          resCard.classList.remove('hidden');
-          document.getElementById('saveLogNow').onclick = function () {
-            const logs = getLogs();
-            logs.unshift(currentSlip);
-            saveLogs(logs);
-            toast('Sparad i Testlogg!');
-          };
-        } catch (e) {
-          errBox.innerHTML = `<strong>Kunde inte tolka AI-svaret.</strong><div class="error-detail">${esc(e.message)}</div>`;
-          errBox.classList.remove('hidden');
-        }
-      };
-
-      refreshPill();
-    })();
-  </script>
-</body>
-</html>
+        const queue = s.
