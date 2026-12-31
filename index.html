@@ -1,1258 +1,1380 @@
-
 <!DOCTYPE html>
-<html lang="sv" dir="ltr">
+<html lang="sv">
 <head>
-  <link rel="manifest" href="manifest.json" />
-<link rel="icon" type="image/jpeg" href="1798681502046.jpg" />
-<link rel="apple-touch-icon" href="1798681502046.jpg" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07291e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Met365 AI" />
-  <meta name="theme-color" content="#07291e" />
-  <title>Met365 AI — AI-Lappgenerator</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bet: {
-              bg: '#07291e',
-              deep: '#041c14',
-              card: '#0e4434',
-              cardLight: '#145c46',
-              primary: '#007a5a',
-              primaryHover: '#14805e',
-              border: '#1c6b52',
-              mint: '#a7d4c5',
-              gold: '#ffdf1b',
-              goldHover: '#f2d007'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
+  <title>Met365 AI</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="1798681502046.jpg" />
+  <link rel="apple-touch-icon" href="1798681502046.jpg" />
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
+    :root {
+      --bg: #07291e;
+      --bg-deep: #041b13;
+      --card: #0c3829;
+      --card-2: #104533;
+      --border: rgba(245, 197, 66, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --gold: #f5c542;
+      --gold-dark: #d4a11e;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #f3f7f5;
+      --muted: #9ec0b3;
+      --radius: 16px;
     }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
       padding: 0;
-      background-color: #041c14;
-      color: #ffffff;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      overscroll-behavior-y: none;
+      background: radial-gradient(circle at top, #0d4230 0%, var(--bg) 45%, var(--bg-deep) 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
-    .safe-top {
-      padding-top: max(12px, env(safe-area-inset-top));
+
+    .hidden { display: none !important; }
+
+    /* LOGIN SCREEN */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
     }
-    .safe-bottom {
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(180deg, rgba(16, 69, 51, 0.92), rgba(7, 41, 30, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .avatar-wrap {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 16px;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .avatar-img {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      background: var(--bg);
+      box-shadow: 0 0 28px rgba(245, 197, 66, 0.25);
+      display: block;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-in {
-      animation: fadeIn 0.25s ease-out forwards;
-    }
-    @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-    .shake-error {
-      animation: shakeX 0.35s ease-in-out;
-    }
-    @keyframes sweep {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(250%); }
-    }
-    .animate-sweep {
-      animation: sweep 1.3s ease-in-out infinite;
-    }
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.88) sepia(0.45) saturate(5) hue-rotate(15deg);
+
+    .avatar-edit-btn {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      background: var(--gold);
+      color: #07291e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin: 0 0 4px;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .login-sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 22px;
+    }
+
+    .field {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      background: rgba(4, 27, 19, 0.85);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #062118;
+      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .login-error {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+      font-size: 13px;
+    }
+
+    /* MAIN APP */
+    #appScreen {
+      max-width: 680px;
+      margin: 0 auto;
+      padding-bottom: 92px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 41, 30, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+    }
+
+    .topbar-title {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .topbar-title span { color: var(--gold); }
+
+    .topbar-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .status-pill.warn {
+      background: rgba(245, 197, 66, 0.14);
+      border-color: rgba(245, 197, 66, 0.4);
+      color: var(--gold);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 14px 16px 6px;
+    }
+
+    .tab-btn {
+      padding: 11px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: rgba(245, 197, 66, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .container {
+      padding: 12px 16px 24px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(16, 69, 51, 0.72), rgba(12, 56, 41, 0.92));
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(4, 27, 19, 0.7);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #062118;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .odds-presets {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .odds-pill {
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(4, 27, 19, 0.75);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .odds-pill.active {
+      background: rgba(245, 197, 66, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .alert-box {
+      padding: 14px;
+      border-radius: 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .error-detail {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #fca5a5;
+      word-break: break-word;
+    }
+
+    /* SLIP RESULT */
+    .slip-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .slip-odds {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(245, 197, 66, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+    }
+
+    .leg-item {
+      background: rgba(4, 27, 19, 0.72);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .leg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .leg-match {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .leg-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .leg-odd {
+      background: var(--gold);
+      color: #062118;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .leg-pick {
+      font-size: 14px;
+      font-weight: 800;
+      color: #86efac;
+      margin: 6px 0 4px;
+    }
+
+    .leg-reason {
+      font-size: 12.5px;
+      color: #d6e7e0;
+      line-height: 1.45;
+    }
+
+    .model-tag {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: right;
+    }
+
+    /* LOG STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: rgba(4, 27, 19, 0.75);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .log-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.win { border-color: rgba(34, 197, 94, 0.5); color: #86efac; background: rgba(34, 197, 94, 0.14); }
+    .mini-btn.loss { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0a3124;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(4, 27, 19, 0.65);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+    }
+
+    .toggle-row small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-top: 2px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(6, 33, 24, 0.3);
+      border-top-color: #062118;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      background: var(--gold);
+      color: #062118;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .share-url {
+      background: rgba(4, 27, 19, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--gold);
+      word-break: break-all;
+      margin-bottom: 12px;
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-bet-deep text-white">
+<body>
 
-  <!-- ==================== 1. LOGIN / LOCK SCREEN ==================== -->
-  <div id="loginScreen" class="fixed inset-0 z-50 bg-bet-bg flex items-center justify-center p-4 safe-top safe-bottom">
-    <div id="loginCard" class="w-full max-w-[400px] bg-bet-card rounded-3xl border border-bet-border shadow-2xl overflow-hidden animate-in">
-      <!-- Brand Header -->
-      <div class="bg-bet-deep/80 px-6 pt-8 pb-6 text-center border-b border-bet-border">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-bet-primary/30 border-2 border-bet-gold flex items-center justify-center shadow-lg">
-          <svg class="w-8 h-8 text-bet-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-        </div>
-        <div class="flex items-center justify-center gap-1 select-none">
-          <span class="text-3xl font-black tracking-tight text-white">Met</span>
-          <span class="text-3xl font-black tracking-tight text-bet-gold">365</span>
-          <span class="ml-1.5 px-2 py-0.5 text-[11px] font-black uppercase rounded-md bg-bet-primary text-white border border-bet-gold/40">AI</span>
-        </div>
-        <p class="text-xs font-medium text-bet-mint mt-2">Privat åtkomst — Logga in för att fortsätta</p>
+  <!-- HIDDEN FILE INPUT FOR AVATAR -->
+  <input type="file" id="avatarFileInput" accept="image/*" class="hidden" />
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="avatar-wrap">
+        <img id="loginAvatar" class="avatar-img" src="avatar.jpg" alt="Mehrzad" onerror="handleAvatarError(this)" />
+        <button type="button" class="avatar-edit-btn" id="pickAvatarBtn" title="Välj profilbild">📷</button>
       </div>
+      <h1 class="brand-title">Met<span>365</span> AI</h1>
+      <p class="login-sub">Privat sportanalys & smart kupongbyggare</p>
 
-      <!-- Login Form -->
-      <form id="loginForm" onsubmit="handleLogin(event)" class="p-6 space-y-4">
-        <div class="space-y-1.5">
-          <label for="loginUsername" class="block text-xs font-bold uppercase tracking-wider text-bet-mint">Username</label>
-          <input
-            id="loginUsername"
-            type="text"
-            placeholder="Username"
-            autocomplete="username"
-            required
-            class="w-full bg-bet-bg border border-bet-border rounded-xl px-4 py-3.5 text-white placeholder-bet-mint/50 font-semibold focus:outline-none focus:border-bet-gold transition"
-          />
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Användarnamn</label>
+          <input id="loginUser" class="input" type="text" placeholder="Skriv användarnamn..." autocomplete="username" required />
         </div>
-
-        <div class="space-y-1.5">
-          <label for="loginPassword" class="block text-xs font-bold uppercase tracking-wider text-bet-mint">Password</label>
-          <div class="relative">
-            <input
-              id="loginPassword"
-              type="password"
-              placeholder="Password"
-              autocomplete="current-password"
-              required
-              class="w-full bg-bet-bg border border-bet-border rounded-xl pl-4 pr-12 py-3.5 text-white placeholder-bet-mint/50 font-semibold focus:outline-none focus:border-bet-gold transition"
-            />
-            <button
-              type="button"
-              onclick="togglePasswordVisibility()"
-              aria-label="Visa eller dölj lösenord"
-              class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-lg flex items-center justify-center text-bet-mint hover:text-bet-gold transition"
-            >
-              <svg id="eyeOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-              </svg>
-              <svg id="eyeClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-              </svg>
-            </button>
-          </div>
+        <div class="field">
+          <label for="loginPass">Lösenord</label>
+          <input id="loginPass" class="input" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" required />
         </div>
-
-        <label class="flex items-center gap-2.5 cursor-pointer select-none pt-0.5">
-          <input id="keepLoggedIn" type="checkbox" class="w-4 h-4 rounded accent-[#ffdf1b] cursor-pointer" />
-          <span class="text-xs font-medium text-bet-mint">Håll mig inloggad</span>
-        </label>
-
-        <div id="loginError" class="hidden px-3.5 py-2.5 rounded-xl bg-red-950/80 border border-red-400/50 text-xs font-bold text-red-200 text-center">
-          Fel användarnamn eller lösenord. Försök igen.
-        </div>
-
-        <button
-          type="submit"
-          class="w-full py-3.5 px-4 rounded-xl bg-bet-gold hover:bg-bet-goldHover text-bet-deep font-black text-sm shadow-lg active:scale-[0.98] transition"
-        >
-          Logga in
-        </button>
+        <button type="submit" class="btn btn-gold">Logga in</button>
+        <div id="loginError" class="login-error hidden">Fel användarnamn eller lösenord. Försök igen.</div>
       </form>
     </div>
-  </div>
+  </section>
 
-  <!-- ==================== 2. MAIN APP SHELL ==================== -->
-  <div id="appShell" class="hidden w-full max-w-[480px] min-h-screen bg-bet-bg flex flex-col relative shadow-2xl border-x border-bet-border">
-
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-bet-primary border-b border-bet-border px-4 py-3 safe-top flex items-center justify-between shadow-md">
-      <div class="flex items-center gap-1 select-none">
-        <span class="text-xl font-black tracking-tight text-white">Met</span>
-        <span class="text-xl font-black tracking-tight text-bet-gold">365</span>
-        <span class="ml-1 px-1.5 py-0.5 text-[10px] font-black uppercase rounded bg-bet-bg text-bet-gold border border-bet-gold/40">AI</span>
+  <!-- MAIN APP SCREEN -->
+  <section id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img class="topbar-logo" src="1798681502046.jpg" alt="Met365" onerror="this.style.display='none'" />
+        <div>
+          <div class="topbar-title">Met<span>365</span></div>
+          <div class="topbar-sub">Inloggad som Mehrzad</div>
+        </div>
       </div>
-
-      <div class="flex items-center gap-2">
-        <!-- Settings Button -->
-        <button
-          onclick="openSettings()"
-          aria-label="Inställningar"
-          title="API-inställningar"
-          class="w-9 h-9 rounded-xl bg-bet-bg/60 hover:bg-bet-bg border border-bet-border flex items-center justify-center text-bet-mint hover:text-bet-gold transition active:scale-95"
-        >
-          <span class="text-base">⚙️</span>
-        </button>
-
-        <!-- Instant Lock Button -->
-        <button
-          onclick="lockApp()"
-          aria-label="Lås appen"
-          class="h-9 px-3 rounded-xl bg-bet-bg/80 hover:bg-bet-deep border border-bet-gold/40 flex items-center gap-1.5 text-bet-gold text-xs font-black transition active:scale-95"
-        >
-          <span>🔒</span>
-          <span>Lås</span>
-        </button>
+      <div class="topbar-right">
+        <div id="aiStatusPill" class="status-pill warn">
+          <span class="dot"></span>
+          <span id="aiStatusText">NYCKEL SAKNAS</span>
+        </div>
+        <button type="button" class="icon-btn" id="openSettingsBtn" title="Inställningar">⚙️</button>
+        <button type="button" class="icon-btn" id="logoutBtn" title="Logga ut">🚪</button>
       </div>
     </header>
 
-    <!-- Main Scrollable Content -->
-    <main id="mainContent" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-4">
-      <!-- Dynamic tab content rendered by JS -->
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="create">Skapa Lapp</button>
+      <button type="button" class="tab-btn" data-tab="log">Testlogg</button>
+      <button type="button" class="tab-btn" data-tab="share">iPhone & Dela</button>
+    </nav>
+
+    <!-- TAB 1: SKAPA LAPP -->
+    <main id="tab-create" class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Välj sport & tidsperiod</span>
+        </div>
+        <div class="chip-group" id="sportChips">
+          <button type="button" class="chip active" data-val="Fotboll">⚽ Fotboll</button>
+          <button type="button" class="chip" data-val="Basket (NBA)">🏀 Basket</button>
+          <button type="button" class="chip" data-val="Ishockey (SHL & NHL)">🏒 Ishockey</button>
+          <button type="button" class="chip" data-val="Fotboll, Basket och Ishockey">🔥 Mixat</button>
+        </div>
+
+        <div class="chip-group" id="timeChips">
+          <button type="button" class="chip" data-val="Idag">Idag</button>
+          <button type="button" class="chip active" data-val="Idag + 2 dagar">Idag + 2 dagar</button>
+          <button type="button" class="chip" data-val="Helgen">Helgen</button>
+          <button type="button" class="chip" data-val="Kommande 5 dagarna">Veckan</button>
+        </div>
+
+        <div class="card-title" style="margin-top: 6px;">
+          <span>2. Målodds & strategi</span>
+        </div>
+        <div class="odds-presets" id="oddsPresets">
+          <button type="button" class="odds-pill" data-odds="2.5">2.5x</button>
+          <button type="button" class="odds-pill active" data-odds="5">5x</button>
+          <button type="button" class="odds-pill" data-odds="10">10x</button>
+          <button type="button" class="odds-pill" data-odds="15">15x</button>
+          <button type="button" class="odds-pill" data-odds="25">25x</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div class="field" style="margin-bottom: 0;">
+            <label for="targetOdds">Målodds</label>
+            <input id="targetOdds" class="input" type="number" step="0.5" min="1.3" max="100" value="5" />
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="riskLevel">Risknivå</label>
+            <select id="riskLevel">
+              <option value="Säker (hög sannolikhet)">Säker</option>
+              <option value="Balanserad (bästa spelvärde)" selected>Balanserad</option>
+              <option value="Hög utdelning (högre risk)">Hög utdelning</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="marketFocus">Spelmarknad</label>
+          <select id="marketFocus">
+            <option value="1X2, Dubbelchans, Över/Under mål och Båda lagen gör mål">Blandat (1X2, Mål, Dubbelchans)</option>
+            <option value="Endast 1X2 och Dubbelchans">Endast 1X2 / Vinnare</option>
+            <option value="Över/Under mål och Båda lagen gör mål">Målmarknader (Ö/U & BLGM)</option>
+            <option value="Skott på mål, hörnor och kort">Skott på mål, Hörnor & Kort</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="extraNotes">Extra önskemål (valfritt)</label>
+          <input id="extraNotes" class="input" type="text" placeholder="T.ex. bara Premier League & Serie A, max 4 matcher..." />
+        </div>
+
+        <button type="button" id="generateBtn" class="btn btn-gold">
+          <span>⚡ Hitta säkraste lappen</span>
+        </button>
+
+        <div id="errorBox" class="alert-box alert-error hidden"></div>
+      </div>
+
+      <div id="resultCard" class="card hidden"></div>
     </main>
 
-    <!-- Bottom Tab Navigation -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-bet-deep/95 backdrop-blur-md border-t border-bet-border px-2 pt-2 safe-bottom">
-      <div class="grid grid-cols-3 gap-1">
-        <button id="nav-generator" onclick="switchTab('generator')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition">
-          <span class="text-lg leading-none mb-1">⚡</span>
-          <span class="text-[11px] font-extrabold">Skapa Lapp</span>
-        </button>
-        <button id="nav-log" onclick="switchTab('log')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition relative">
-          <span class="text-lg leading-none mb-1">📋</span>
-          <span class="text-[11px] font-extrabold">Testlogg</span>
-          <span id="logBadge" class="hidden absolute top-1.5 right-6 px-1.5 py-0.2 rounded-full bg-bet-gold text-bet-deep text-[9px] font-black">0</span>
-        </button>
-        <button id="nav-share" onclick="switchTab('share')" class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl transition">
-          <span class="text-lg leading-none mb-1">📱</span>
-          <span class="text-[11px] font-extrabold">iPhone & Dela</span>
-        </button>
-      </div>
-    </nav>
-  </div>
+    <!-- TAB 2: TESTLOGG -->
+    <section id="tab-log" class="container hidden">
+      <div class="stats-row" id="logStats"></div>
+      <div id="logList"></div>
+    </section>
 
-  <!-- ==================== SETTINGS MODAL ==================== -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-[400px] bg-bet-card rounded-3xl border border-bet-border shadow-2xl overflow-hidden animate-in">
-      <div class="px-5 py-4 bg-bet-deep/80 border-b border-bet-border flex items-center justify-between">
-        <h3 class="text-sm font-black text-white">⚙️ Inställningar (API-nyckel)</h3>
-        <button onclick="closeSettings()" class="w-8 h-8 rounded-lg bg-bet-card text-bet-mint hover:text-white font-bold">✕</button>
+    <!-- TAB 3: IPHONE & DELA -->
+    <section id="tab-share" class="container hidden">
+      <div class="card">
+        <div class="card-title"><span>Din app-länk</span></div>
+        <div class="share-url" id="shareUrlBox">https://mehrzadiphone-dev.github.io/Met365/</div>
+        <button type="button" class="btn btn-gold" id="copyUrlBtn">📋 Kopiera länk</button>
       </div>
-      <div class="p-5 space-y-4">
-        <p class="text-xs text-bet-mint leading-relaxed">
-          I förhandsvisningen här fungerar AI automatiskt. Om du laddar upp appen på en egen länk kan du klistra in din kostnadsfria Gemini API-nyckel nedan.
+      <div class="card">
+        <div class="card-title"><span>Installera på mobilen</span></div>
+        <p style="font-size:13.5px; color:#d6e7e0; line-height:1.6; margin:0;">
+          <strong>Android (Chrome):</strong> Öppna länken i Chrome → tryck på tre prickar (⋮) → välj <em>Installera och skapa genväg</em> → <em>Installera</em>.<br><br>
+          <strong>iPhone (Safari):</strong> Öppna länken i Safari → tryck på Dela-ikonen → välj <em>Lägg till på hemskärmen</em>.
         </p>
-        <div class="space-y-1.5">
-          <label for="customApiKeyInput" class="block text-xs font-bold text-bet-mint">Valfri Gemini API-nyckel</label>
-          <input
-            id="customApiKeyInput"
-            type="password"
-            placeholder="AIzaSy..."
-            class="w-full bg-bet-bg border border-bet-border rounded-xl px-3.5 py-3 text-sm text-white placeholder-bet-mint/40 focus:outline-none focus:border-bet-gold"
-          />
-        </div>
-        <div class="flex gap-2 pt-1">
-          <button onclick="saveSettings()" class="flex-1 py-3 rounded-xl bg-bet-gold hover:bg-bet-goldHover text-bet-deep font-black text-xs transition">
-            Spara
-          </button>
-          <button onclick="clearApiKey()" class="px-4 py-3 rounded-xl bg-bet-bg hover:bg-bet-deep border border-bet-border text-bet-mint font-bold text-xs transition">
-            Rensa
-          </button>
-        </div>
       </div>
+    </section>
+  </section>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙️ AI-inställningar</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput">Gemini API-nyckel (Google AI Studio)</label>
+        <input id="apiKeyInput" class="input" type="password" placeholder="Klistra in din Gemini API-nyckel..." />
+        <small style="display:block; color:var(--muted); font-size:11.5px; margin-top:6px;">
+          Nyckeln sparas endast lokalt i din mobil och delas aldrig.
+        </small>
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">AI-modell</label>
+        <select id="modelSelect">
+          <option value="auto">Auto (Pro först, annars Flash — rekommenderas)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Djupare analys)</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Snabb & stabil gratisplan)</option>
+        </select>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <strong style="font-size:13.5px;">Live-sökning (Google Search)</strong>
+          <small>Söker aktuella matcher, skador och form automatiskt.</small>
+        </div>
+        <input id="searchToggle" type="checkbox" style="width:20px; height:20px; accent-color: var(--gold);" />
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <button type="button" class="btn btn-outline" id="settingsAvatarBtn">📷 Byt bild</button>
+        <button type="button" class="btn btn-outline" id="resetAvatarBtn">↺ Standardbild</button>
+      </div>
+
+      <button type="button" class="btn btn-gold" id="saveSettingsBtn">💾 Spara inställningar</button>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-2xl bg-bet-gold text-bet-deep font-black text-xs shadow-2xl border border-white/20 max-w-[90vw] text-center"></div>
+  <div id="toast" class="toast hidden"></div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    /* ==================== CONFIG & STATE ==================== */
-    const AUTH_KEY = 'met365_green_auth_v1';
-    const API_KEY_STORAGE = 'met365_custom_gemini_key_v1';
-    const SLIPS_FALLBACK_KEY = 'met365_local_slips_v1';
-    const defaultApiKey = ""; // Auto-provided in Canvas preview
-
-    function getTodayISO(offsetDays = 0) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
-    }
-
-    function getWeekendRange() {
-      const today = new Date();
-      const day = today.getDay(); // 0=Sun, 6=Sat
-      let satOffset = 6 - day;
-      if (day === 0) satOffset = -1; // Already Sunday -> Sat to Sun
-      const start = day === 0 ? getTodayISO(0) : getTodayISO(satOffset);
-      const end = day === 0 ? getTodayISO(0) : getTodayISO(satOffset + 1);
-      return { start, end };
-    }
-
-    const state = {
-      activeTab: 'generator',
-      datePreset: 'today',
-      dateFrom: getTodayISO(0),
-      dateTo: getTodayISO(0),
-      sport: 'Alla sporter',
-      targetOdds: 10,
-      strategy: 'Säkrast',
-      loading: false,
-      loadingStep: 0,
-      errorMsg: '',
-      currentSlip: null, // { id, dateFrom, dateTo, targetOdds, strategy, sport, legs: [{... , active: true, status: 'pending'}] }
-      savedSlips: [],
-      syncStatus: 'local', // 'live' | 'local'
-      customApiKey: ''
+  <script>
+    const STORAGE_KEYS = {
+      auth: 'met365_logged_in',
+      apiKey: 'met365_gemini_api_key',
+      model: 'met365_gemini_model',
+      search: 'met365_use_search',
+      logs: 'met365_testlogg',
+      avatar: 'met365_custom_avatar'
     };
 
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeSlips = null;
-    let loadingTimer = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'met365-ai-green';
-
-    /* ==================== HELPERS ==================== */
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
+    let selectedSport = 'Fotboll';
+    let selectedTime = 'Idag + 2 dagar';
+    let currentSlip = null;
 
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
     }
 
-    function copyTextToClipboard(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Kopierat till urklipp!');
-      } catch (e) {
-        showToast('Kunde inte kopiera automatiskt.');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function calculateTotalOdds(legs) {
-      const activeLegs = (legs || []).filter(l => l.active !== false);
-      if (!activeLegs.length) return 0;
-      const prod = activeLegs.reduce((acc, l) => acc * (parseFloat(l.odds) || 1), 1);
-      return Number(prod.toFixed(2));
-    }
-
-    /* ==================== LOGIN & LOCK SCREEN ==================== */
-    function isUnlocked() {
-      try {
-        return sessionStorage.getItem(AUTH_KEY) === '1' || localStorage.getItem(AUTH_KEY) === '1';
-      } catch (e) {
-        return false;
+    function handleAvatarError(img) {
+      if (!img.dataset.fallbackDone) {
+        img.dataset.fallbackDone = '1';
+        img.src = '1798681502046.jpg';
       }
     }
 
-    window.togglePasswordVisibility = function() {
-      const input = document.getElementById('loginPassword');
-      const eyeOpen = document.getElementById('eyeOpen');
-      const eyeClosed = document.getElementById('eyeClosed');
-      if (input.type === 'password') {
-        input.type = 'text';
-        eyeOpen.classList.add('hidden');
-        eyeClosed.classList.remove('hidden');
+    function loadAvatar() {
+      const saved = localStorage.getItem(STORAGE_KEYS.avatar);
+      const img = document.getElementById('loginAvatar');
+      if (saved) {
+        img.dataset.fallbackDone = '';
+        img.src = saved;
       } else {
-        input.type = 'password';
-        eyeOpen.classList.remove('hidden');
-        eyeClosed.classList.add('hidden');
+        img.dataset.fallbackDone = '';
+        img.src = 'avatar.jpg';
       }
-    };
+    }
 
-    window.handleLogin = function(e) {
-      e.preventDefault();
-      const userVal = (document.getElementById('loginUsername').value || '').trim().toLowerCase();
-      const passVal = (document.getElementById('loginPassword').value || '').trim();
-      const keep = document.getElementById('keepLoggedIn').checked;
-      const errEl = document.getElementById('loginError');
-      const card = document.getElementById('loginCard');
+    function handleAvatarFileChange(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 400;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          localStorage.setItem(STORAGE_KEYS.avatar, dataUrl);
+          loadAvatar();
+          showToast('Profilbild sparad!');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
 
-      if (userVal === 'mehrzad' && passVal === '1378') {
-        errEl.classList.add('hidden');
-        try {
-          if (keep) {
-            localStorage.setItem(AUTH_KEY, '1');
-            sessionStorage.removeItem(AUTH_KEY);
-          } else {
-            sessionStorage.setItem(AUTH_KEY, '1');
-            localStorage.removeItem(AUTH_KEY);
-          }
-        } catch (err) {}
-        document.getElementById('loginPassword').value = '';
-        openApp();
-        showToast('Välkommen in, Mehrzad!');
+    function getSettings() {
+      return {
+        apiKey: (localStorage.getItem(STORAGE_KEYS.apiKey) || '').trim(),
+        model: localStorage.getItem(STORAGE_KEYS.model) || 'auto',
+        useSearch: localStorage.getItem(STORAGE_KEYS.search) !== 'false'
+      };
+    }
+
+    function updateStatusPill() {
+      const { apiKey, model } = getSettings();
+      const pill = document.getElementById('aiStatusPill');
+      const txt = document.getElementById('aiStatusText');
+      if (apiKey) {
+        pill.classList.remove('warn');
+        txt.textContent = model === 'gemini-2.5-pro' ? 'PRO AI' : (model === 'gemini-2.5-flash' ? 'FLASH AI' : 'ONLINE AI');
       } else {
-        errEl.classList.remove('hidden');
-        card.classList.remove('shake-error');
-        void card.offsetWidth;
-        card.classList.add('shake-error');
-        document.getElementById('loginPassword').select();
+        pill.classList.add('warn');
+        txt.textContent = 'NYCKEL SAKNAS';
       }
-    };
-
-    window.lockApp = function() {
-      try {
-        sessionStorage.removeItem(AUTH_KEY);
-        localStorage.removeItem(AUTH_KEY);
-      } catch (e) {}
-      const passInput = document.getElementById('loginPassword');
-      passInput.value = '';
-      passInput.type = 'password';
-      document.getElementById('eyeOpen').classList.remove('hidden');
-      document.getElementById('eyeClosed').classList.add('hidden');
-      document.getElementById('loginError').classList.add('hidden');
-      document.getElementById('appShell').classList.add('hidden');
-      document.getElementById('loginScreen').classList.remove('hidden');
-    };
+    }
 
     function openApp() {
       document.getElementById('loginScreen').classList.add('hidden');
-      document.getElementById('appShell').classList.remove('hidden');
-      initFirebaseSync();
-      render();
+      document.getElementById('appScreen').classList.remove('hidden');
+      updateStatusPill();
+      renderLogs();
     }
 
-    /* ==================== SETTINGS MODAL ==================== */
-    window.openSettings = function() {
-      document.getElementById('customApiKeyInput').value = state.customApiKey || '';
+    function openLogin() {
+      document.getElementById('appScreen').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+      loadAvatar();
+    }
+
+    // AUTH
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      const p = document.getElementById('loginPass').value.trim();
+      const err = document.getElementById('loginError');
+      if (u === 'mehrzad' && p === '1378') {
+        err.classList.add('hidden');
+        localStorage.setItem(STORAGE_KEYS.auth, '1');
+        openApp();
+      } else {
+        err.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEYS.auth);
+      document.getElementById('loginPass').value = '';
+      openLogin();
+    });
+
+    // AVATAR PICKERS
+    const avatarInput = document.getElementById('avatarFileInput');
+    avatarInput.addEventListener('change', handleAvatarFileChange);
+    document.getElementById('pickAvatarBtn').addEventListener('click', () => avatarInput.click());
+    document.getElementById('settingsAvatarBtn').addEventListener('click', () => avatarInput.click());
+    document.getElementById('resetAvatarBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEYS.avatar);
+      loadAvatar();
+      showToast('Standardbild återställd');
+    });
+
+    // TABS
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        ['create', 'log', 'share'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        });
+        if (tab === 'log') renderLogs();
+      });
+    });
+
+    // CHIPS & ODDS
+    document.querySelectorAll('#sportChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#sportChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedSport = chip.dataset.val;
+      });
+    });
+
+    document.querySelectorAll('#timeChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#timeChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        selectedTime = chip.dataset.val;
+      });
+    });
+
+    document.querySelectorAll('#oddsPresets .odds-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#oddsPresets .odds-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('targetOdds').value = btn.dataset.odds;
+      });
+    });
+
+    // SETTINGS MODAL
+    function openSettings() {
+      const s = getSettings();
+      document.getElementById('apiKeyInput').value = s.apiKey;
+      document.getElementById('modelSelect').value = s.model;
+      document.getElementById('searchToggle').checked = s.useSearch;
       document.getElementById('settingsModal').classList.remove('hidden');
-    };
+    }
 
-    window.closeSettings = function() {
+    document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+    document.getElementById('aiStatusPill').addEventListener('click', openSettings);
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
       document.getElementById('settingsModal').classList.add('hidden');
-    };
+    });
 
-    window.saveSettings = function() {
-      const val = (document.getElementById('customApiKeyInput').value || '').trim();
-      state.customApiKey = val;
+    document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const model = document.getElementById('modelSelect').value;
+      const useSearch = document.getElementById('searchToggle').checked;
+      localStorage.setItem(STORAGE_KEYS.apiKey, key);
+      localStorage.setItem(STORAGE_KEYS.model, model);
+      localStorage.setItem(STORAGE_KEYS.search, String(useSearch));
+      updateStatusPill();
+      document.getElementById('settingsModal').classList.add('hidden');
+      showToast('Inställningar sparade!');
+    });
+
+    // COPY SHARE URL
+    document.getElementById('copyUrlBtn').addEventListener('click', async () => {
+      const url = document.getElementById('shareUrlBox').textContent.trim();
       try {
-        if (val) localStorage.setItem(API_KEY_STORAGE, val);
-        else localStorage.removeItem(API_KEY_STORAGE);
-      } catch (e) {}
-      closeSettings();
-      showToast(val ? 'API-nyckel sparad!' : 'Använder standard-AI.');
-    };
-
-    window.clearApiKey = function() {
-      state.customApiKey = '';
-      document.getElementById('customApiKeyInput').value = '';
-      try { localStorage.removeItem(API_KEY_STORAGE); } catch (e) {}
-      showToast('API-nyckel rensad.');
-    };
-
-    /* ==================== FIREBASE LIVE SYNC ==================== */
-    function loadLocalSlips() {
-      try {
-        const raw = localStorage.getItem(SLIPS_FALLBACK_KEY);
-        if (raw) state.savedSlips = JSON.parse(raw);
-      } catch (e) {}
-    }
-
-    function saveLocalSlips() {
-      try {
-        localStorage.setItem(SLIPS_FALLBACK_KEY, JSON.stringify(state.savedSlips));
-      } catch (e) {}
-    }
-
-    async function initFirebaseSync() {
-      if (unsubscribeSlips) return;
-      loadLocalSlips();
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          state.syncStatus = 'local';
-          updateLogBadge();
-          return;
-        }
-        const config = JSON.parse(__firebase_config);
-        const app = initializeApp(config);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        if (!currentUser) return;
-
-        const slipsCol = collection(db, 'artifacts', appId, 'public', 'data', 'slips');
-        unsubscribeSlips = onSnapshot(
-          slipsCol,
-          (snapshot) => {
-            const list = [];
-            snapshot.forEach((d) => list.push({ id: d.id, ...d.data() }));
-            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            state.savedSlips = list;
-            state.syncStatus = 'live';
-            saveLocalSlips();
-            updateLogBadge();
-            if (state.activeTab === 'log') render();
-          },
-          () => {
-            state.syncStatus = 'local';
-          }
-        );
-      } catch (e) {
-        state.syncStatus = 'local';
+        await navigator.clipboard.writeText(url);
+        showToast('Länk kopierad!');
+      } catch {
+        showToast('Kunde inte kopiera automatiskt');
       }
-    }
+    });
 
-    async function persistSlip(slip) {
-      if (db && currentUser && state.syncStatus === 'live') {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'slips', slip.id);
-        await setDoc(ref, slip);
+    // GEMINI API CALL WITH AUTO-FALLBACK
+    async function callGeminiOnce(apiKey, modelName, prompt, useSearch) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: {
+          temperature: 0.4
+        }
+      };
+
+      if (useSearch) {
+        body.tools = [{ google_search: {} }];
       } else {
-        const idx = state.savedSlips.findIndex(s => s.id === slip.id);
-        if (idx >= 0) state.savedSlips[idx] = slip;
-        else state.savedSlips.unshift(slip);
-        saveLocalSlips();
-        updateLogBadge();
-        render();
+        body.generationConfig.responseMimeType = 'application/json';
       }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const apiMsg = data?.error?.message || `HTTP ${res.status}`;
+        const err = new Error(apiMsg);
+        err.status = res.status;
+        throw err;
+      }
+
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const text = parts.map(p => p.text || '').join('\n').trim();
+      if (!text) throw new Error('Tomt svar från Gemini.');
+      return { text, modelUsed: modelName, searched: useSearch };
     }
 
-    async function removeSlip(slipId) {
-      if (db && currentUser && state.syncStatus === 'live') {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'slips', slipId);
-        await deleteDoc(ref);
-      } else {
-        state.savedSlips = state.savedSlips.filter(s => s.id !== slipId);
-        saveLocalSlips();
-        updateLogBadge();
-        render();
-      }
-      showToast('Lapp borttagen.');
-    }
-
-    /* ==================== GEMINI AI GENERATOR ==================== */
-    async function fetchWithBackoff(url, options, retries = 3) {
-      let delay = 1000;
-      for (let i = 0; i < retries; i++) {
-        try {
-          const res = await fetch(url, options);
-          if (res.ok) return await res.json();
-          if (res.status === 429 || res.status >= 500) {
-            if (i < retries - 1) {
-              await new Promise(r => setTimeout(r, delay));
-              delay *= 2;
-              continue;
-            }
-          }
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData?.error?.message || `HTTP ${res.status}`);
-        } catch (err) {
-          if (i === retries - 1) throw err;
-          await new Promise(r => setTimeout(r, delay));
-          delay *= 2;
-        }
-      }
-    }
-
-    function extractJsonFromText(rawText) {
-      let cleaned = (rawText || '').trim();
-      cleaned = cleaned.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
-      const startObj = cleaned.indexOf('{');
-      const endObj = cleaned.lastIndexOf('}');
-      if (startObj !== -1 && endObj !== -1 && endObj > startObj) {
-        cleaned = cleaned.slice(startObj, endObj + 1);
+    function extractJson(rawText) {
+      let cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+      if (start !== -1 && end !== -1 && end > start) {
+        cleaned = cleaned.slice(start, end + 1);
       }
       return JSON.parse(cleaned);
     }
 
-    window.generateSlip = async function() {
-      if (state.loading) return;
-      state.loading = true;
-      state.loadingStep = 0;
-      state.errorMsg = '';
-      render();
+    async function generateSlip() {
+      const { apiKey, model, useSearch } = getSettings();
+      const errBox = document.getElementById('errorBox');
+      const resultCard = document.getElementById('resultCard');
+      const btn = document.getElementById('generateBtn');
 
-      const steps = [
-        'Söker matcher online...',
-        'Analyserar form och statistik...',
-        'Beräknar säkraste kombinationen...'
-      ];
-      clearInterval(loadingTimer);
-      loadingTimer = setInterval(() => {
-        state.loadingStep = (state.loadingStep + 1) % steps.length;
-        const stepEl = document.getElementById('loadingStepText');
-        if (stepEl) stepEl.textContent = steps[state.loadingStep];
-      }, 1500);
+      errBox.classList.add('hidden');
+      if (!apiKey) {
+        errBox.innerHTML = '<strong>Ingen API-nyckel hittades.</strong> Öppna kugghjulet (⚙️) uppe till höger och klistra in din Gemini API-nyckel först.';
+        errBox.classList.remove('hidden');
+        openSettings();
+        return;
+      }
 
-      const apiKey = state.customApiKey || defaultApiKey;
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const targetOdds = document.getElementById('targetOdds').value || '5';
+      const riskLevel = document.getElementById('riskLevel').value;
+      const marketFocus = document.getElementById('marketFocus').value;
+      const extraNotes = document.getElementById('extraNotes').value.trim();
+      const todayStr = new Date().toLocaleDateString('sv-SE', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
 
-      const systemPrompt = `Du är en expert på sportanalys för Met365 AI.
-Sök efter riktiga kommande matcher inom det angivna datumintervallet och sporten.
-Välj de säkraste spelen enligt användarens strategi så att de multiplicerade oddsen hamnar nära användarens Målodds.
-Svara ENDAST med ren, giltig JSON utan markdown-block och utan extra text.
-JSON-format:
+      const prompt = `Du är en professionell sportanalytiker för Met365.
+Dagens datum är: ${todayStr}.
+Skapa en genomarbetad spelkupong på SVENSKA utifrån följande krav:
+- Sport: ${selectedSport}
+- Tidsperiod: ${selectedTime}
+- Målodds totalt: cirka ${targetOdds}x
+- Risknivå: ${riskLevel}
+- Fokusmarknad: ${marketFocus}
+- Extra önskemål: ${extraNotes || 'Inga'}
+
+Regler:
+1. Hitta riktiga, aktuella kommande matcher inom vald tidsperiod. Om det inte finns tillräckligt med matcher idag, utöka till närmaste kommande speldagar och ange exakt datum.
+2. Välj 2 till 5 starka spel så att de multiplicerade oddsen hamnar nära ${targetOdds}x.
+3. Motivera varje spel kort, konkret och statistiskt på svenska (form, målstatistik, inbördes möten, skador).
+4. Svara ENDAST med giltig JSON i exakt detta format utan extra text före eller efter:
 {
+  "title": "Kort rubrik för kupongen",
+  "period": "Datumintervall",
+  "totalOdds": 5.2,
+  "confidence": "Medel-Hög (68%)",
+  "summary": "Kort övergripande bedömning av lappen (1-2 meningar).",
   "legs": [
     {
-      "sport": "Fotboll",
-      "date": "YYYY-MM-DD",
-      "time": "HH:MM",
-      "match": "Lag A vs Lag B",
+      "match": "Lag A - Lag B",
       "league": "Liga",
-      "pick": "Tydligt speltips på svenska (t.ex. Över 1.5 mål eller Hemmaseger 1X)",
-      "odds": 1.45,
-      "confidence": 82,
-      "reason": "Kort 1-rads motivering på svenska."
+      "kickoff": "Datum & tid",
+      "pick": "Spelförslag",
+      "odds": 1.75,
+      "reason": "Kort statistisk motivering på svenska."
     }
   ]
 }`;
 
-      const userPrompt = `Hitta riktiga matcher mellan ${state.dateFrom} och ${state.dateTo}.
-Sport: ${state.sport}.
-Målodds (totalt multiplicerat odds): cirka ${state.targetOdds}.
-Strategi: ${state.strategy}.
-Skapa en lapp med 3 till 6 säkra spel vars sammanlagda odds ligger nära ${state.targetOdds}. Returnera endast JSON.`;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span><span>Analyserar matcher...</span>';
 
-      const payload = {
-        contents: [{ parts: [{ text: userPrompt }] }],
-        tools: [{ google_search: {} }],
-        systemInstruction: { parts: [{ text: systemPrompt }] }
-      };
+      const modelQueue =
+        model === 'auto'
+          ? ['gemini-2.5-pro', 'gemini-2.5-flash']
+          : [model];
 
-      try {
-        const result = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+      let lastError = null;
+      let successResult = null;
 
-        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        const parsed = extractJsonFromText(text);
-
-        if (!parsed || !Array.isArray(parsed.legs) || parsed.legs.length === 0) {
-          throw new Error('Kunde inte hitta tillräckligt med matcher för valt datum.');
+      for (const m of modelQueue) {
+        try {
+          successResult = await callGeminiOnce(apiKey, m, prompt, useSearch);
+          break;
+        } catch (err) {
+          lastError = err;
+          if (useSearch) {
+            try {
+              successResult = await callGeminiOnce(apiKey, m, prompt, false);
+              break;
+            } catch (err2) {
+              lastError = err2;
+            }
+          }
         }
-
-        const normalizedLegs = parsed.legs.map((leg, idx) => ({
-          id: `leg_${Date.now()}_${idx}`,
-          sport: String(leg.sport || state.sport),
-          date: String(leg.date || state.dateFrom),
-          time: String(leg.time || '19:00'),
-          match: String(leg.match || 'Match'),
-          league: String(leg.league || 'Liga'),
-          pick: String(leg.pick || '1X'),
-          odds: Math.max(1.05, Number(parseFloat(leg.odds) || 1.35)),
-          confidence: Math.min(99, Math.max(50, parseInt(leg.confidence, 10) || 78)),
-          reason: String(leg.reason || 'Stark form och statistik.'),
-          active: true,
-          status: 'pending'
-        }));
-
-        state.currentSlip = {
-          id: 'slip_' + Date.now(),
-          createdAt: Date.now(),
-          dateFrom: state.dateFrom,
-          dateTo: state.dateTo,
-          sport: state.sport,
-          targetOdds: state.targetOdds,
-          strategy: state.strategy,
-          legs: normalizedLegs
-        };
-      } catch (err) {
-        state.errorMsg = 'Kunde inte hämta matcher just nu. Kontrollera internetanslutningen eller API-nyckeln i ⚙️ och försök igen.';
-      } finally {
-        clearInterval(loadingTimer);
-        state.loading = false;
-        render();
       }
-    };
 
-    /* ==================== UI ACTIONS ==================== */
-    window.switchTab = function(tab) {
-      state.activeTab = tab;
-      render();
-      document.getElementById('mainContent').scrollTop = 0;
-    };
+      btn.disabled = false;
+      btn.innerHTML = '<span>⚡ Hitta säkraste lappen</span>';
 
-    window.setDatePreset = function(preset) {
-      state.datePreset = preset;
-      if (preset === 'today') {
-        state.dateFrom = getTodayISO(0);
-        state.dateTo = getTodayISO(0);
-      } else if (preset === 'tomorrow') {
-        state.dateFrom = getTodayISO(0);
-        state.dateTo = getTodayISO(1);
-      } else if (preset === 'twoDays') {
-        state.dateFrom = getTodayISO(0);
-        state.dateTo = getTodayISO(2);
-      } else if (preset === 'weekend') {
-        const w = getWeekendRange();
-        state.dateFrom = w.start;
-        state.dateTo = w.end;
-      }
-      render();
-    };
-
-    window.onDateInputChange = function(field, val) {
-      if (!val) return;
-      state.datePreset = 'custom';
-      state[field] = val;
-      if (state.dateTo < state.dateFrom) state.dateTo = state.dateFrom;
-      render();
-    };
-
-    window.setSport = function(sport) {
-      state.sport = sport;
-      render();
-    };
-
-    window.setTargetOdds = function(val) {
-      const num = parseFloat(val);
-      if (!isNaN(num) && num >= 1.2) {
-        state.targetOdds = num;
-        const input = document.getElementById('targetOddsInput');
-        if (input && document.activeElement !== input) input.value = num;
-        updatePresetChips();
-      }
-    };
-
-    function updatePresetChips() {
-      document.querySelectorAll('.odds-chip').forEach(btn => {
-        const val = parseFloat(btn.dataset.odds);
-        if (val === state.targetOdds) {
-          btn.className = 'odds-chip px-3 py-1.5 rounded-lg text-xs font-black bg-bet-gold text-bet-deep shadow transition';
-        } else {
-          btn.className = 'odds-chip px-3 py-1.5 rounded-lg text-xs font-bold bg-bet-bg text-bet-mint border border-bet-border hover:border-bet-gold/60 transition';
+      if (!successResult) {
+        const msg = lastError?.message || 'Okänt fel';
+        let tip = 'Kontrollera din API-nyckel i kugghjulet (⚙️) eller testa modellen Gemini 2.5 Flash.';
+        if (/API_KEY_INVALID|API key not valid/i.test(msg)) {
+          tip = 'Google godkände inte denna API-nyckel. Skapa en vanlig Gemini API-nyckel (som börjar med AIza) i Google AI Studio och klistra in i ⚙️.';
+        } else if (/quota|rate|429/i.test(msg)) {
+          tip = 'Gratisgränsen nåddes tillfälligt. Vänta en minut eller byt modell till Gemini 2.5 Flash i ⚙️.';
         }
-      });
-    }
-
-    window.setStrategy = function(strategy) {
-      state.strategy = strategy;
-      render();
-    };
-
-    window.toggleCurrentLeg = function(idx) {
-      if (!state.currentSlip) return;
-      state.currentSlip.legs[idx].active = !state.currentSlip.legs[idx].active;
-      render();
-    };
-
-    window.saveCurrentSlip = async function() {
-      if (!state.currentSlip) return;
-      const activeLegs = state.currentSlip.legs.filter(l => l.active !== false);
-      if (activeLegs.length === 0) {
-        showToast('Välj minst ett spel i lappen.');
+        errBox.innerHTML = `
+          <strong>Kunde inte skapa kupong just nu.</strong><br>${tip}
+          <div class="error-detail">Tekniskt svar: ${escapeHtml(msg)}</div>
+        `;
+        errBox.classList.remove('hidden');
         return;
       }
-      const slipToSave = {
-        ...state.currentSlip,
-        id: 'slip_' + Date.now(),
-        createdAt: Date.now(),
-        totalOdds: calculateTotalOdds(activeLegs),
-        legs: activeLegs.map(l => ({ ...l, status: 'pending' }))
-      };
-      await persistSlip(slipToSave);
-      showToast('Sparad i Testlogg!');
-    };
 
-    function formatSlipText(slip) {
-      const legs = (slip.legs || []).filter(l => l.active !== false);
-      const total = calculateTotalOdds(legs);
-      const lines = [
-        `🔥 Met365 AI — Färdig Lapp`,
-        `📅 ${slip.dateFrom}${slip.dateTo !== slip.dateFrom ? ' till ' + slip.dateTo : ''}`,
-        `🎯 Totalodds: ${total.toFixed(2)} (Mål: ${slip.targetOdds})`,
-        ``
-      ];
-      legs.forEach((l, i) => {
-        lines.push(`${i + 1}. ${l.match} (${l.sport})`);
-        lines.push(`   ✅ ${l.pick} — Odds: ${Number(l.odds).toFixed(2)} (${l.confidence}%)`);
-      });
-      return lines.join('\n');
-    }
-
-    window.copyCurrentSlip = function() {
-      if (!state.currentSlip) return;
-      copyTextToClipboard(formatSlipText(state.currentSlip));
-    };
-
-    window.shareCurrentSlip = async function() {
-      if (!state.currentSlip) return;
-      const text = formatSlipText(state.currentSlip);
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Met365 AI Lapp', text });
-          return;
-        } catch (e) {}
-      }
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    };
-
-    window.cycleLegStatus = async function(slipId, legIdx) {
-      const slip = state.savedSlips.find(s => s.id === slipId);
-      if (!slip || !slip.legs[legIdx]) return;
-      const order = ['pending', 'won', 'lost'];
-      const curr = slip.legs[legIdx].status || 'pending';
-      const next = order[(order.indexOf(curr) + 1) % order.length];
-      const updated = {
-        ...slip,
-        legs: slip.legs.map((l, i) => i === legIdx ? { ...l, status: next } : l)
-      };
-      await persistSlip(updated);
-    };
-
-    window.deleteSavedSlip = function(slipId) {
-      removeSlip(slipId);
-    };
-
-    window.copyAppLink = function() {
-      copyTextToClipboard(window.location.href);
-    };
-
-    window.shareAppLink = async function() {
-      const url = window.location.href;
-      const text = `Testa Met365 AI (AI-Lappgenerator) här: ${url}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'Met365 AI', text, url });
-          return;
-        } catch (e) {}
-      }
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    };
-
-    /* ==================== RENDERERS ==================== */
-    function updateNavUI() {
-      const tabs = ['generator', 'log', 'share'];
-      tabs.forEach(t => {
-        const btn = document.getElementById('nav-' + t);
-        if (!btn) return;
-        if (state.activeTab === t) {
-          btn.className = 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl bg-bet-primary/40 text-bet-gold border border-bet-gold/30 transition relative';
-        } else {
-          btn.className = 'nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-bet-mint hover:text-white transition relative';
-        }
-      });
-      updateLogBadge();
-    }
-
-    function updateLogBadge() {
-      const badge = document.getElementById('logBadge');
-      if (!badge) return;
-      if (state.savedSlips.length > 0) {
-        badge.textContent = state.savedSlips.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    function renderGeneratorTab() {
-      const sports = ['Alla sporter', 'Fotboll', 'Basket', 'Ishockey', 'Tennis', 'Handboll', 'MMA'];
-      const presets = [2.5, 5, 10, 12, 15, 20];
-      const strategies = ['Säkrast', 'Balanserad', 'Högre värde'];
-      const dateButtons = [
-        { id: 'today', label: 'Idag' },
-        { id: 'tomorrow', label: 'Idag + Imorgon' },
-        { id: 'twoDays', label: 'Idag + 2 dagar' },
-        { id: 'weekend', label: 'Helgen' }
-      ];
-
-      let html = `
-        <!-- Generator Form Card -->
-        <section class="bg-bet-card rounded-2xl p-4 border border-bet-border shadow-lg space-y-4 animate-in">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-black text-white">AI-Lappgenerator</h2>
-              <p class="text-[11px] text-bet-mint">Hitta säkraste matcherna nära ditt målodds</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-bet-bg text-bet-gold text-[10px] font-black border border-bet-gold/30">ONLINE AI</span>
-          </div>
-
-          <!-- Date Range -->
-          <div class="space-y-2">
-            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-bet-mint">Datumintervall</label>
-            <div class="grid grid-cols-2 gap-1.5">
-              ${dateButtons.map(b => `
-                <button onclick="setDatePreset('${b.id}')" class="py-2 px-2.5 rounded-xl text-xs font-bold transition ${state.datePreset === b.id ? 'bg-bet-primary text-white border border-bet-gold/60 shadow' : 'bg-bet-bg text-bet-mint border border-bet-border hover:border-bet-mint/40'}">
-                  ${b.label}
-                </button>
-              `).join('')}
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <div>
-                <span class="block text-[10px] font-bold text-bet-mint mb-1">Från</span>
-                <input type="date" value="${escapeHtml(state.dateFrom)}" onchange="onDateInputChange('dateFrom', this.value)" class="w-full bg-bet-bg border border-bet-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-bet-gold" />
-              </div>
-              <div>
-                <span class="block text-[10px] font-bold text-bet-mint mb-1">Till</span>
-                <input type="date" value="${escapeHtml(state.dateTo)}" onchange="onDateInputChange('dateTo', this.value)" class="w-full bg-bet-bg border border-bet-border rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-bet-gold" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Sport Filter Pills -->
-          <div class="space-y-2">
-            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-bet-mint">Sport</label>
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-              ${sports.map(sp => `
-                <button onclick="setSport('${sp}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition ${state.sport === sp ? 'bg-bet-gold text-bet-deep font-black shadow' : 'bg-bet-bg text-bet-mint border border-bet-border'}">
-                  ${sp}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Target Odds -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="targetOddsInput" class="text-[11px] font-extrabold uppercase tracking-wider text-bet-mint">Målodds</label>
-              <span class="text-[11px] font-bold text-bet-gold">T.ex. 10.00</span>
-            </div>
-            <input
-              id="targetOddsInput"
-              type="number"
-              step="0.5"
-              min="1.5"
-              max="500"
-              value="${escapeHtml(state.targetOdds)}"
-              oninput="setTargetOdds(this.value)"
-              class="w-full bg-bet-bg border border-bet-border rounded-xl px-4 py-3 text-lg font-black text-bet-gold focus:outline-none focus:border-bet-gold"
-            />
-            <div class="flex flex-wrap gap-1.5">
-              ${presets.map(p => `
-                <button data-odds="${p}" onclick="setTargetOdds(${p})" class="odds-chip px-3 py-1.5 rounded-lg text-xs ${state.targetOdds === p ? 'font-black bg-bet-gold text-bet-deep shadow' : 'font-bold bg-bet-bg text-bet-mint border border-bet-border hover:border-bet-gold/60'} transition">
-                  ${p}x
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Strategy Selector -->
-          <div class="space-y-2">
-            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-bet-mint">Strategi</label>
-            <div class="grid grid-cols-3 gap-1.5">
-              ${strategies.map(st => `
-                <button onclick="setStrategy('${st}')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${state.strategy === st ? 'bg-bet-primary text-white border border-bet-gold/60 shadow' : 'bg-bet-bg text-bet-mint border border-bet-border'}">
-                  ${st}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Main CTA -->
-          <button
-            onclick="generateSlip()"
-            ${state.loading ? 'disabled' : ''}
-            class="w-full py-4 px-4 rounded-2xl bg-bet-gold hover:bg-bet-goldHover disabled:opacity-60 text-bet-deep font-black text-sm shadow-xl active:scale-[0.98] transition flex items-center justify-center gap-2"
-          >
-            <span>⚡</span>
-            <span>${state.loading ? 'Skannar matcher...' : 'Hitta säkraste lappen'}</span>
-          </button>
-        </section>
-      `;
-
-      // Loading Card
-      if (state.loading) {
-        html += `
-          <div class="bg-bet-card rounded-2xl p-5 border border-bet-gold/40 shadow-lg space-y-3 animate-in">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-bet-primary flex items-center justify-center text-bet-gold font-black animate-pulse">AI</div>
-              <div>
-                <div id="loadingStepText" class="text-sm font-black text-white">Söker matcher online...</div>
-                <div class="text-[11px] text-bet-mint">Hämtar riktiga matcher (${escapeHtml(state.dateFrom)} – ${escapeHtml(state.dateTo)})</div>
-              </div>
-            </div>
-            <div class="w-full h-2 rounded-full bg-bet-bg overflow-hidden">
-              <div class="w-2/5 h-full bg-bet-gold rounded-full animate-sweep"></div>
-            </div>
-          </div>
-        `;
-      }
-
-      // Error Card
-      if (state.errorMsg && !state.loading) {
-        html += `
-          <div class="bg-red-950/60 border border-red-400/50 rounded-2xl p-4 space-y-3 animate-in">
-            <p class="text-xs font-bold text-red-200 leading-relaxed">${escapeHtml(state.errorMsg)}</p>
-            <button onclick="generateSlip()" class="px-4 py-2 rounded-xl bg-bet-gold text-bet-deep font-black text-xs">Försök igen</button>
-          </div>
-        `;
-      }
-
-      // Generated Slip Card
-      if (state.currentSlip && !state.loading) {
-        const slip = state.currentSlip;
-        const totalOdds = calculateTotalOdds(slip.legs);
-        const activeCount = slip.legs.filter(l => l.active !== false).length;
-
-        html += `
-          <section class="bg-bet-card rounded-2xl border border-bet-gold/50 shadow-xl overflow-hidden animate-in">
-            <!-- Slip Header -->
-            <div class="bg-bet-primary px-4 py-3.5 flex items-center justify-between border-b border-bet-border">
-              <div>
-                <div class="text-xs font-black uppercase tracking-wider text-bet-gold">Färdig Lapp (${activeCount} spel)</div>
-                <div class="text-[11px] text-white/90 font-medium">${escapeHtml(slip.dateFrom)}${slip.dateTo !== slip.dateFrom ? ' → ' + escapeHtml(slip.dateTo) : ''}</div>
-              </div>
-              <div class="text-right">
-                <div class="text-[10px] font-bold text-bet-mint uppercase">Totalodds</div>
-                <div class="text-xl font-black text-bet-gold leading-none">${totalOdds.toFixed(2)}</div>
-                <div class="text-[10px] text-white/75">Mål: ${escapeHtml(slip.targetOdds)}</div>
-              </div>
-            </div>
-
-            <!-- Legs List -->
-            <div class="p-3 space-y-2.5">
-              ${slip.legs.map((leg, idx) => {
-                const isOn = leg.active !== false;
-                return `
-                  <div onclick="toggleCurrentLeg(${idx})" class="cursor-pointer rounded-xl p-3 border transition ${isOn ? 'bg-bet-bg border-bet-border hover:border-bet-gold/50' : 'bg-bet-deep/40 border-bet-border/40 opacity-50'}">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        <span class="px-2 py-0.5 rounded-md bg-bet-cardLight text-bet-mint text-[10px] font-extrabold">${escapeHtml(leg.sport)}</span>
-                        <span class="text-[10px] font-semibold text-bet-mint">${escapeHtml(leg.date)} • ${escapeHtml(leg.time)}</span>
-                      </div>
-                      <span class="px-2.5 py-0.5 rounded-lg bg-bet-gold text-bet-deep text-xs font-black">${Number(leg.odds).toFixed(2)}</span>
-                    </div>
-                    <div class="text-sm font-black text-white">${escapeHtml(leg.match)}</div>
-                    <div class="text-[11px] text-bet-mint mb-2">${escapeHtml(leg.league)}</div>
-                    <div class="flex items-center justify-between gap-2 bg-bet-card/80 rounded-lg px-2.5 py-1.5 border border-bet-border/70">
-                      <span class="text-xs font-extrabold text-white">🎯 ${escapeHtml(leg.pick)}</span>
-                      <span class="text-[11px] font-black text-emerald-300">${escapeHtml(leg.confidence)}%</span>
-                    </div>
-                    <p class="text-[11px] text-bet-mint mt-1.5 leading-snug">${escapeHtml(leg.reason)}</p>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-
-            <!-- Slip Action Buttons -->
-            <div class="px-3 pb-3 pt-1 grid grid-cols-3 gap-2">
-              <button onclick="saveCurrentSlip()" class="py-2.5 px-2 rounded-xl bg-bet-gold hover:bg-bet-goldHover text-bet-deep font-black text-xs transition active:scale-95">
-                💾 Spara
-              </button>
-              <button onclick="copyCurrentSlip()" class="py-2.5 px-2 rounded-xl bg-bet-cardLight hover:bg-bet-primary text-white font-bold text-xs border border-bet-border transition active:scale-95">
-                📋 Kopiera
-              </button>
-              <button onclick="shareCurrentSlip()" class="py-2.5 px-2 rounded-xl bg-bet-primary hover:bg-bet-primaryHover text-white font-bold text-xs border border-bet-gold/40 transition active:scale-95">
-                📤 Dela
-              </button>
-            </div>
-          </section>
-        `;
-      }
-
-      return html;
-    }
-
-    function renderLogTab() {
-      const slips = state.savedSlips || [];
-      let totalLegs = 0;
-      let wonLegs = 0;
-      let settledLegs = 0;
-      let pendingLegs = 0;
-
-      slips.forEach(s => {
-        (s.legs || []).forEach(l => {
-          totalLegs++;
-          if (l.status === 'won') { wonLegs++; settledLegs++; }
-          else if (l.status === 'lost') { settledLegs++; }
-          else { pendingLegs++; }
-        });
-      });
-
-      const hitRate = settledLegs > 0 ? Math.round((wonLegs / settledLegs) * 100) : 0;
-
-      let html = `
-        <!-- Stats Bar -->
-        <section class="grid grid-cols-3 gap-2 animate-in">
-          <div class="bg-bet-card rounded-2xl p-3 border border-bet-border text-center">
-            <div class="text-[10px] font-bold uppercase text-bet-mint">Antal lappar</div>
-            <div class="text-xl font-black text-white mt-0.5">${slips.length}</div>
-          </div>
-          <div class="bg-bet-card rounded-2xl p-3 border border-bet-border text-center">
-            <div class="text-[10px] font-bold uppercase text-bet-mint">Träffade spel</div>
-            <div class="text-xl font-black text-bet-gold mt-0.5">${hitRate}%</div>
-          </div>
-          <div class="bg-bet-card rounded-2xl p-3 border border-bet-border text-center">
-            <div class="text-[10px] font-bold uppercase text-bet-mint">Pågående</div>
-            <div class="text-xl font-black text-emerald-300 mt-0.5">${pendingLegs}</div>
-          </div>
-        </section>
-
-        <!-- Sync Indicator -->
-        <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-extrabold text-white">Sparade lappar</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${state.syncStatus === 'live' ? 'bg-emerald-900/80 text-emerald-300 border border-emerald-500/40' : 'bg-bet-card text-bet-mint border border-bet-border'}">
-            ${state.syncStatus === 'live' ? '● Synkad live' : '● Lokal lagring'}
-          </span>
-        </div>
-      `;
-
-      if (slips.length === 0) {
-        html += `
-          <div class="bg-bet-card rounded-2xl p-8 border border-bet-border text-center space-y-2 animate-in">
-            <div class="text-3xl">📋</div>
-            <div class="text-sm font-black text-white">Inga sparade lappar ännu</div>
-            <p class="text-xs text-bet-mint">Skapa en lapp i fliken "Skapa Lapp" och tryck på Spara för att testa träffsäkerheten.</p>
-          </div>
-        `;
-        return html;
-      }
-
-      slips.forEach(slip => {
-        const totalOdds = calculateTotalOdds(slip.legs);
-        html += `
-          <article class="bg-bet-card rounded-2xl border border-bet-border overflow-hidden shadow-md animate-in">
-            <div class="bg-bet-primary/70 px-4 py-2.5 flex items-center justify-between border-b border-bet-border">
-              <div>
-                <div class="text-xs font-black text-white">${escapeHtml(slip.dateFrom)}${slip.dateTo !== slip.dateFrom ? ' → ' + escapeHtml(slip.dateTo) : ''}</div>
-                <div class="text-[10px] text-bet-mint">Tryck på en match för att ändra status (⏳/✅/❌)</div>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-bet-gold text-bet-deep text-xs font-black">${totalOdds.toFixed(2)}</span>
-                <button onclick="deleteSavedSlip('${escapeHtml(slip.id)}')" aria-label="Ta bort" class="w-7 h-7 rounded-lg bg-bet-bg/70 hover:bg-red-900/80 text-bet-mint hover:text-white text-xs font-bold transition">🗑</button>
-              </div>
-            </div>
-            <div class="p-3 space-y-2">
-              ${(slip.legs || []).map((leg, idx) => {
-                const st = leg.status || 'pending';
-                const badge = st === 'won'
-                  ? '<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-black">✅ Träff</span>'
-                  : st === 'lost'
-                  ? '<span class="px-2 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-black">❌ Miss</span>'
-                  : '<span class="px-2 py-0.5 rounded-md bg-bet-cardLight text-bet-mint text-[10px] font-bold">⏳ Väntar</span>';
-                return `
-                  <div onclick="cycleLegStatus('${escapeHtml(slip.id)}', ${idx})" class="cursor-pointer bg-bet-bg rounded-xl p-2.5 border border-bet-border hover:border-bet-gold/50 flex items-center justify-between gap-2 transition active:scale-[0.99]">
-                    <div class="min-w-0">
-                      <div class="text-xs font-black text-white truncate">${escapeHtml(leg.match)}</div>
-                      <div class="text-[11px] text-bet-mint truncate">${escapeHtml(leg.pick)} • <span class="text-bet-gold font-bold">${Number(leg.odds).toFixed(2)}</span></div>
-                    </div>
-                    <div class="shrink-0">${badge}</div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </article>
-        `;
-      });
-
-      return html;
-    }
-
-    function renderShareTab() {
-      return `
-        <!-- Share Card -->
-        <section class="bg-bet-card rounded-2xl p-5 border border-bet-border shadow-lg space-y-4 animate-in">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-bet-primary flex items-center justify-center text-xl border border-bet-gold/40">📤</div>
-            <div>
-              <h2 class="text-sm font-black text-white">Dela Met365 AI</h2>
-              <p class="text-xs text-bet-mint">Skicka länken till din bror för att testa tillsammans</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="copyAppLink()" class="py-3 px-3 rounded-xl bg-bet-bg hover:bg-bet-deep border border-bet-border text-white font-bold text-xs transition active:scale-95">
-              📋 Kopiera länk
-            </button>
-            <button onclick="shareAppLink()" class="py-3 px-3 rounded-xl bg-bet-gold hover:bg-bet-goldHover text-bet-deep font-black text-xs transition active:scale-95">
-              💬 WhatsApp / SMS
-            </button>
-          </div>
-        </section>
-
-        <!-- 4-Step iPhone Safari Install Guide -->
-        <section class="bg-bet-card rounded-2xl p-5 border border-bet-border shadow-lg space-y-4 animate-in">
-          <div class="flex items-center gap-2">
-            <span class="text-lg">📱</span>
-            <h3 class="text-sm font-black text-white">Installera på iPhone (Hemskärmen)</h3>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex items-start gap-3 bg-bet-bg rounded-xl p-3 border border-bet-border">
-              <span class="w-6 h-6 rounded-full bg-bet-gold text-bet-deep font-black text-xs flex items-center justify-center shrink-0">1</span>
-              <div class="text-xs text-bet-mint"><strong class="text-white block">Öppna i Safari</strong>Öppna app-länken i webbläsaren Safari på iPhone.</div>
-            </div>
-            <div class="flex items-start gap-3 bg-bet-bg rounded-xl p-3 border border-bet-border">
-              <span class="w-6 h-6 rounded-full bg-bet-gold text-bet-deep font-black text-xs flex items-center justify-center shrink-0">2</span>
-              <div class="text-xs text-bet-mint"><strong class="text-white block">Tryck på Dela-ikonen</strong>Tryck på fyrkanten med pil uppåt längst ner i Safari.</div>
-            </div>
-            <div class="flex items-start gap-3 bg-bet-bg rounded-xl p-3 border border-bet-border">
-              <span class="w-6 h-6 rounded-full bg-bet-gold text-bet-deep font-black text-xs flex items-center justify-center shrink-0">3</span>
-              <div class="text-xs text-bet-mint"><strong class="text-white block">Välj "Lägg till på hemskärmen"</strong>Skrolla ner i menyn och tryck på Lägg till på hemskärmen.</div>
-            </div>
-            <div class="flex items-start gap-3 bg-bet-bg rounded-xl p-3 border border-bet-border">
-              <span class="w-6 h-6 rounded-full bg-bet-gold text-bet-deep font-black text-xs flex items-center justify-center shrink-0">4</span>
-              <div class="text-xs text-bet-mint"><strong class="text-white block">Tryck på "Lägg till"</strong>Nu ligger Met365 AI som en riktig app på hemskärmen!</div>
-            </div>
-          </div>
-        </section>
-      `;
-    }
-
-    function render() {
-      updateNavUI();
-      const container = document.getElementById('mainContent');
-      if (!container) return;
-      if (state.activeTab === 'generator') container.innerHTML = renderGeneratorTab();
-      else if (state.activeTab === 'log') container.innerHTML = renderLogTab();
-      else container.innerHTML = renderShareTab();
-    }
-
-    /* ==================== INIT ==================== */
-    window.addEventListener('DOMContentLoaded', () => {
       try {
-        state.customApiKey = localStorage.getItem(API_KEY_STORAGE) || '';
-      } catch (e) {}
-
-      if (isUnlocked()) {
-        openApp();
-      } else {
-        document.getElementById('appShell').classList.add('hidden');
-        document.getElementById('loginScreen').classList.remove('hidden');
+        const parsed = extractJson(successResult.text);
+        if (!parsed.legs || !Array.isArray(parsed.legs) || parsed.legs.length === 0) {
+          throw new Error('AI returnerade inga matcher.');
+        }
+        currentSlip = {
+          id: Date.now(),
+          createdAt: new Date().toLocaleString('sv-SE'),
+          status: 'pending',
+          modelUsed: successResult.modelUsed,
+          searched: successResult.searched,
+          ...parsed
+        };
+        renderSlip(currentSlip);
+        resultCard.classList.remove('hidden');
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (parseErr) {
+        errBox.innerHTML = `
+          <strong>Svaret från AI kunde inte läsas korrekt.</strong> Tryck en gång till.
+          <div class="error-detail">${escapeHtml(parseErr.message)}</div>
+        `;
+        errBox.classList.remove('hidden');
       }
-    });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSlip(slip) {
+      const card = document.getElementById('resultCard');
+      const legsHtml = slip.legs.map(leg => `
+        <div class="leg-item">
+          <div class="leg-top">
+            <div>
+              <div class="leg-match">${escapeHtml(leg.match)}</div>
+              <div class="leg-meta">${escapeHtml(leg.league)} • ${escapeHtml(leg.kickoff)}</div>
+            </div>
+            <div class="leg-odd">${escapeHtml(leg.odds)}</div>
+          </div>
+          <div class="leg-pick">✓ ${escapeHtml(leg.pick)}</div>
+          <div class="leg-reason">${escapeHtml(leg.reason)}</div>
+        </div>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="slip-header">
+          <div>
+            <div style="font-size:17px; font-weight:900;">${escapeHtml(slip.title || 'AI-Kupong')}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px;">${escapeHtml(slip.period || selectedTime)}</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="slip-odds">${escapeHtml(slip.totalOdds)}x</div>
+            <span class="badge">${escapeHtml(slip.confidence || 'Analyserad')}</span>
+          </div>
+        </div>
+        ${slip.summary ? `<p style="font-size:13px; color:#d6e7e0; margin:0 0 12px; line-height:1.5;">${escapeHtml(slip.summary)}</p>` : ''}
+        ${legsHtml}
+        <div class="grid-2" style="margin-top:12px;">
+          <button type="button" class="btn btn-gold" id="saveLogBtn">💾 Spara i Testlogg</button>
+          <button type="button" class="btn btn-outline" id="copySlipBtn">📋 Kopiera lapp</button>
+        </div>
+        <div class="model-tag">Modell: ${escapeHtml(slip.modelUsed)} ${slip.searched ? '• Live-sökning' : ''}</div>
+      `;
+
+      document.getElementById('saveLogBtn').addEventListener('click', () => saveSlipToLog(slip));
+      document.getElementById('copySlipBtn').addEventListener('click', () => copySlipText(slip));
+    }
+
+    function getLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.logs) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
+    }
+
+    function saveSlipToLog(slip) {
+      const logs = getLogs();
+      if (logs.some(x => x.id === slip.id)) {
+        showToast('Redan sparad i Testlogg!');
+        return;
+      }
+      logs.unshift(slip);
+      saveLogs(logs);
+      showToast('Sparad i Testlogg!');
+    }
+
+    async function copySlipText(slip) {
+      const lines = [
+        `🔥 Met365 AI — ${slip.title || 'Kupong'} (${slip.totalOdds}x)`,
+        ...slip.legs.map((l, i) => `${i + 1}. ${l.match} (${l.league}) -> ${l.pick} @ ${l.odds}`)
+      ].join('\n');
+      try {
+        await navigator.clipboard.writeText(lines);
+        showToast('Kupong kopierad!');
+      } catch {
+        showToast('Kunde inte kopiera');
+      }
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      const wins = logs.filter(l => l.status === 'win').length;
+      const decided = logs.filter(l => l.status === 'win' || l.status === 'loss').length;
+      const rate = decided ? Math.round((wins / decided) * 100) + '%' : '–';
+
+      document.getElementById('logStats').innerHTML = `
+        <div class="stat-box"><div class="stat-val">${logs.length}</div><div class="stat-lbl">Sparade</div></div>
+        <div class="stat-box"><div class="stat-val">${wins}</div><div class="stat-lbl">Vunna</div></div>
+        <div class="stat-box"><div class="stat-val">${rate}</div><div class="stat-lbl">Träff %</div></div>
+      `;
+
+      const list = document.getElementById('logList');
+      if (!logs.length) {
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">Inga sparade kuponger ännu. Skapa en lapp och tryck på <strong>Spara i Testlogg</strong>.</div>`;
+        return;
+      }
+
+      list.innerHTML = logs.map(slip => `
+        <div class="card">
+          <div class="slip-header" style="margin-bottom:8px; padding-bottom:8px;">
+            <div>
+              <div style="font-size:15px; font-weight:800;">${escapeHtml(slip.title || 'Kupong')}</div>
+              <div style="font-size:11px; color:var(--muted);">${escapeHtml(slip.createdAt)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:18px; font-weight:900; color:var(--gold);">${escapeHtml(slip.totalOdds)}x</div>
+              <span class="badge">${slip.status === 'win' ? 'VINST ✅' : slip.status === 'loss' ? 'FÖRLUST ❌' : 'VÄNTAR'}</span>
+            </div>
+          </div>
+          ${(slip.legs || []).map(l => `
+            <div style="font-size:12.5px; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+              <strong>${escapeHtml(l.match)}</strong> — <span style="color:#86efac;">${escapeHtml(l.pick)}</span> (${escapeHtml(l.odds)})
+            </div>
+          `).join('')}
+          <div class="log-actions">
+            <button type="button" class="mini-btn win" onclick="setLogStatus(${slip.id}, 'win')">✅ Vinst</button>
+            <button type="button" class="mini-btn loss" onclick="setLogStatus(${slip.id}, 'loss')">❌ Förlust</button>
+            <button type="button" class="mini-btn" onclick="deleteLog(${slip.id})">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.setLogStatus = function(id, status) {
+      const logs = getLogs().map(l => l.id === id ? { ...l, status } : l);
+      saveLogs(logs);
+      renderLogs();
+    };
+
+    window.deleteLog = function(id) {
+      const logs = getLogs().filter(l => l.id !== id);
+      saveLogs(logs);
+      renderLogs();
+    };
+
+    document.getElementById('generateBtn').addEventListener('click', generateSlip);
+
+    // INIT
+    loadAvatar();
+    if (localStorage.getItem(STORAGE_KEYS.auth) === '1') {
+      openApp();
+    } else {
+      openLogin();
+    }
   </script>
 </body>
 </html>
-
