@@ -15,22 +15,16 @@
       --bg: #07291e;
       --bg-deep: #041b13;
       --card: #0c3829;
-      --card-2: #104533;
-      --border: rgba(245, 197, 66, 0.22);
-      --border-soft: rgba(255, 255, 255, 0.1);
+      --border: rgba(245, 197, 66, 0.25);
+      --border-soft: rgba(255, 255, 255, 0.12);
       --gold: #f5c542;
       --gold-dark: #d4a11e;
-      --green: #22c55e;
-      --red: #ef4444;
       --text: #f3f7f5;
       --muted: #9ec0b3;
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -44,7 +38,6 @@
 
     .hidden { display: none !important; }
 
-    /* LOGIN SCREEN */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -56,7 +49,7 @@
     .login-card {
       width: 100%;
       max-width: 390px;
-      background: linear-gradient(180deg, rgba(16, 69, 51, 0.92), rgba(7, 41, 30, 0.98));
+      background: linear-gradient(180deg, rgba(16, 69, 51, 0.94), rgba(7, 41, 30, 0.99));
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 28px 22px 24px;
@@ -64,11 +57,7 @@
       text-align: center;
     }
 
-    .avatar-wrap {
-      width: 126px;
-      height: 126px;
-      margin: 0 auto 16px;
-    }
+    .avatar-wrap { width: 126px; height: 126px; margin: 0 auto 16px; }
 
     .avatar-img {
       width: 126px;
@@ -83,41 +72,24 @@
       -webkit-user-drag: none;
     }
 
-    .brand-title {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      margin: 0 0 4px;
-    }
+    .brand-title { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; margin: 0 0 4px; }
+    .brand-title span { color: var(--gold); }
+    .login-sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; }
 
-    .brand-title span {
-      color: var(--gold);
-    }
-
-    .login-sub {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 0 0 22px;
-    }
-
-    .field {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
+    .field { text-align: left; margin-bottom: 14px; }
     .field label {
       display: block;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 6px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
 
-    .input, select, textarea {
+    .input, select {
       width: 100%;
-      background: rgba(4, 27, 19, 0.85);
+      background: rgba(4, 27, 19, 0.88);
       border: 1px solid var(--border-soft);
       color: var(--text);
       border-radius: 12px;
@@ -125,12 +97,9 @@
       font-size: 15px;
       outline: none;
       font-family: inherit;
-      transition: border-color 0.2s;
     }
 
-    .input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-    }
+    .input:focus, select:focus { border-color: var(--gold); }
 
     .btn {
       width: 100%;
@@ -144,46 +113,29 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.12s ease, opacity 0.2s ease;
     }
 
-    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #062118;
-      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.28);
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border-soft);
-    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #062118; }
+    .btn-outline { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border-soft); }
 
     .login-error {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(239, 68, 68, 0.18);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fecaca;
       font-size: 13px;
     }
 
-    /* MAIN APP */
-    #appScreen {
-      max-width: 680px;
-      margin: 0 auto;
-      padding-bottom: 92px;
-    }
+    #appScreen { max-width: 680px; margin: 0 auto; padding-bottom: 92px; }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(7, 41, 30, 0.92);
+      background: rgba(7, 41, 30, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
       padding: 14px 16px;
@@ -193,38 +145,12 @@
       gap: 10px;
     }
 
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .topbar-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--gold);
-    }
-
-    .topbar-title {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--gold); }
+    .topbar-title { font-size: 20px; font-weight: 900; line-height: 1.1; }
     .topbar-title span { color: var(--gold); }
-
-    .topbar-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .topbar-sub { font-size: 11px; color: var(--muted); }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
 
     .status-pill {
       display: inline-flex;
@@ -234,25 +160,14 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.3px;
       background: rgba(34, 197, 94, 0.14);
       border: 1px solid rgba(34, 197, 94, 0.35);
       color: #86efac;
       cursor: pointer;
     }
 
-    .status-pill.warn {
-      background: rgba(245, 197, 66, 0.14);
-      border-color: rgba(245, 197, 66, 0.4);
-      color: var(--gold);
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .status-pill.warn { background: rgba(245, 197, 66, 0.14); border-color: rgba(245, 197, 66, 0.4); color: var(--gold); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     .icon-btn {
       width: 38px;
@@ -268,13 +183,7 @@
       cursor: pointer;
     }
 
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding: 14px 16px 6px;
-    }
-
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; }
     .tab-btn {
       padding: 11px 8px;
       border-radius: 12px;
@@ -285,74 +194,34 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .tab-btn.active { background: rgba(245, 197, 66, 0.16); border-color: var(--gold); color: var(--gold); }
 
-    .tab-btn.active {
-      background: rgba(245, 197, 66, 0.16);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .container {
-      padding: 12px 16px 24px;
-    }
+    .container { padding: 12px 16px 24px; }
 
     .card {
-      background: linear-gradient(180deg, rgba(16, 69, 51, 0.72), rgba(12, 56, 41, 0.92));
+      background: linear-gradient(180deg, rgba(16, 69, 51, 0.75), rgba(12, 56, 41, 0.94));
       border: 1px solid var(--border-soft);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
     }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
+    .card-title { font-size: 14px; font-weight: 800; color: var(--gold); text-transform: uppercase; margin: 0 0 12px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
       padding: 9px 13px;
       border-radius: 999px;
       border: 1px solid var(--border-soft);
-      background: rgba(4, 27, 19, 0.7);
+      background: rgba(4, 27, 19, 0.72);
       color: var(--muted);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
+    .chip.active { background: var(--gold); border-color: var(--gold); color: #062118; }
 
-    .chip.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #062118;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .odds-presets {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .odds-presets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .odds-pill {
       padding: 9px 4px;
       border-radius: 10px;
@@ -364,39 +233,21 @@
       cursor: pointer;
       text-align: center;
     }
+    .odds-pill.active { background: rgba(245, 197, 66, 0.2); border-color: var(--gold); color: var(--gold); }
 
-    .odds-pill.active {
-      background: rgba(245, 197, 66, 0.2);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .alert-box {
-      padding: 14px;
-      border-radius: 14px;
-      margin-top: 14px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .alert-error {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-
+    .alert-box { padding: 14px; border-radius: 14px; margin-top: 14px; font-size: 13px; line-height: 1.5; }
+    .alert-error { background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
     .error-detail {
       margin-top: 8px;
       padding: 8px 10px;
       border-radius: 8px;
       background: rgba(0, 0, 0, 0.3);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, monospace;
       font-size: 11px;
       color: #fca5a5;
       word-break: break-word;
     }
 
-    /* SLIP RESULT */
     .slip-header {
       display: flex;
       justify-content: space-between;
@@ -406,13 +257,7 @@
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border-soft);
     }
-
-    .slip-odds {
-      font-size: 26px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
+    .slip-odds { font-size: 26px; font-weight: 900; color: var(--gold); }
     .badge {
       display: inline-block;
       padding: 4px 9px;
@@ -431,91 +276,19 @@
       padding: 13px;
       margin-bottom: 10px;
     }
+    .leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .leg-match { font-size: 15px; font-weight: 800; }
+    .leg-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .leg-odd { background: var(--gold); color: #062118; padding: 4px 9px; border-radius: 8px; font-size: 13px; font-weight: 900; }
+    .leg-pick { font-size: 14px; font-weight: 800; color: #86efac; margin: 6px 0 4px; }
+    .leg-reason { font-size: 12.5px; color: #d6e7e0; line-height: 1.45; }
+    .model-tag { font-size: 11px; color: var(--muted); margin-top: 10px; text-align: right; }
 
-    .leg-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .leg-match {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .leg-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .leg-odd {
-      background: var(--gold);
-      color: #062118;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .leg-pick {
-      font-size: 14px;
-      font-weight: 800;
-      color: #86efac;
-      margin: 6px 0 4px;
-    }
-
-    .leg-reason {
-      font-size: 12.5px;
-      color: #d6e7e0;
-      line-height: 1.45;
-    }
-
-    .model-tag {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 10px;
-      text-align: right;
-    }
-
-    /* LOG STATS */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: rgba(4, 27, 19, 0.75);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--gold);
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .log-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat-box { background: rgba(4, 27, 19, 0.75); border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px 8px; text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 900; color: var(--gold); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .log-actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 10px; }
     .mini-btn {
       padding: 8px 10px;
       border-radius: 10px;
@@ -526,11 +299,9 @@
       font-weight: 700;
       cursor: pointer;
     }
-
     .mini-btn.win { border-color: rgba(34, 197, 94, 0.5); color: #86efac; background: rgba(34, 197, 94, 0.14); }
     .mini-btn.loss { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
 
-    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -542,7 +313,6 @@
       justify-content: center;
       padding: 16px;
     }
-
     .modal {
       width: 100%;
       max-width: 430px;
@@ -552,22 +322,9 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-head h3 {
-      margin: 0;
-      font-size: 18px;
-      color: var(--gold);
-    }
-
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 18px; color: var(--gold); }
     .toggle-row {
       display: flex;
       align-items: center;
@@ -579,13 +336,7 @@
       border: 1px solid var(--border-soft);
       margin-bottom: 16px;
     }
-
-    .toggle-row small {
-      display: block;
-      color: var(--muted);
-      font-size: 11.5px;
-      margin-top: 2px;
-    }
+    .toggle-row small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
 
     .spinner {
       width: 18px;
@@ -595,7 +346,6 @@
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .toast {
@@ -610,7 +360,6 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
 
     .share-url {
@@ -628,7 +377,6 @@
 </head>
 <body>
 
-  <!-- LOGIN SCREEN -->
   <section id="loginScreen">
     <div class="login-card">
       <div class="avatar-wrap">
@@ -637,22 +385,21 @@
       <h1 class="brand-title">Met<span>365</span> AI</h1>
       <p class="login-sub">Privat sportanalys & smart kupongbyggare</p>
 
-      <form id="loginForm">
+      <form id="loginForm" novalidate>
         <div class="field">
           <label for="loginUser">Användarnamn</label>
-          <input id="loginUser" class="input" type="text" placeholder="Skriv användarnamn..." autocomplete="username" required />
+          <input id="loginUser" class="input" type="text" placeholder="Skriv användarnamn..." autocomplete="username" />
         </div>
         <div class="field">
           <label for="loginPass">Lösenord</label>
-          <input id="loginPass" class="input" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" required />
+          <input id="loginPass" class="input" type="password" inputmode="numeric" placeholder="••••" autocomplete="current-password" />
         </div>
-        <button type="submit" class="btn btn-gold">Logga in</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-gold">Logga in</button>
         <div id="loginError" class="login-error hidden">Fel användarnamn eller lösenord. Försök igen.</div>
       </form>
     </div>
   </section>
 
-  <!-- MAIN APP SCREEN -->
   <section id="appScreen" class="hidden">
     <header class="topbar">
       <div class="topbar-left">
@@ -678,12 +425,9 @@
       <button type="button" class="tab-btn" data-tab="share">iPhone & Dela</button>
     </nav>
 
-    <!-- TAB 1: SKAPA LAPP -->
     <main id="tab-create" class="container">
       <div class="card">
-        <div class="card-title">
-          <span>1. Välj sport & tidsperiod</span>
-        </div>
+        <div class="card-title">1. Välj sport & tidsperiod</div>
         <div class="chip-group" id="sportChips">
           <button type="button" class="chip active" data-val="Fotboll">⚽ Fotboll</button>
           <button type="button" class="chip" data-val="Basket (NBA)">🏀 Basket</button>
@@ -698,9 +442,7 @@
           <button type="button" class="chip" data-val="Kommande 5 dagarna">Veckan</button>
         </div>
 
-        <div class="card-title" style="margin-top: 6px;">
-          <span>2. Målodds & strategi</span>
-        </div>
+        <div class="card-title">2. Målodds & strategi</div>
         <div class="odds-presets" id="oddsPresets">
           <button type="button" class="odds-pill" data-odds="2.5">2.5x</button>
           <button type="button" class="odds-pill active" data-odds="5">5x</button>
@@ -749,13 +491,54 @@
       <div id="resultCard" class="card hidden"></div>
     </main>
 
-    <!-- TAB 2: TESTLOGG -->
     <section id="tab-log" class="container hidden">
       <div class="stats-row" id="logStats"></div>
       <div id="logList"></div>
     </section>
 
-    <!-- TAB 3: IPHONE & DELA -->
     <section id="tab-share" class="container hidden">
       <div class="card">
-        <div class="card-tit
+        <div class="card-title">Din app-länk</div>
+        <div class="share-url" id="shareUrlBox">https://mehrzadiphone-dev.github.io/Met365/</div>
+        <button type="button" class="btn btn-gold" id="copyUrlBtn">📋 Kopiera länk</button>
+      </div>
+      <div class="card">
+        <div class="card-title">Installera på mobilen</div>
+        <p style="font-size:13.5px; color:#d6e7e0; line-height:1.6; margin:0;">
+          <strong>Android (Chrome):</strong> Öppna länken i Chrome → tryck på tre prickar (⋮) → välj <em>Installera och skapa genväg</em> → <em>Installera</em>.<br><br>
+          <strong>iPhone (Safari):</strong> Öppna länken i Safari → tryck på Dela-ikonen → välj <em>Lägg till på hemskärmen</em>.
+        </p>
+      </div>
+    </section>
+  </section>
+
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚙️ AI-inställningar</h3>
+        <button type="button" class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput">Gemini API-nyckel (Google AI Studio)</label>
+        <input id="apiKeyInput" class="input" type="password" placeholder="Klistra in din Gemini API-nyckel..." />
+      </div>
+
+      <div class="field">
+        <label for="modelSelect">AI-modell</label>
+        <select id="modelSelect">
+          <option value="auto">Auto (Pro först, annars Flash — rekommenderas)</option>
+          <option value="gemini-2.5-pro">Gemini 2.5 Pro (Djupare analys)</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Snabb & stabil gratisplan)</option>
+        </select>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <strong style="font-size:13.5px;">Live-sökning (Google Search)</strong>
+          <small>Söker aktuella matcher, skador och form automatiskt.</small>
+        </div>
+        <input id="searchToggle" type="checkbox" style="width:20px; height:20px; accent-color: var(--gold);" />
+      </div>
+
+      <button type="
